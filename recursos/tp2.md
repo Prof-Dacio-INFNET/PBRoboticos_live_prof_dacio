@@ -60,7 +60,7 @@ Um gate ou é verdade ou não é, e se prova com um comando. As datas são **ref
 - [ ] G2.1 .msg e .srv do MEU domínio, visíveis no ambiente; /vision/status migrado · `interface.txt` · dom 22/11
 - [ ] G2.2 ação definida, e servidor respondendo do objetivo ao resultado · `acao-projeto.txt` + `acao-servidor.txt` · qua 02/12
 - [ ] G2.3 ação com feedback periódico e cancelamento que funciona · `acao-servidor.txt` + captura de servidor e cliente · dom 06/12
-- [ ] G2.4 detecção e rastreamento sobre o MEU objeto, com filtro, trilha e uma métrica declarada · `metrica-tracking.md` · dom 06/12
+- [ ] G2.4 detecção e rastreamento sobre o MEU objeto, com filtro, trilha e uma métrica declarada · `metrica-tracking.md` · qua 09/12
 - [ ] G2.5 parâmetros em YAML com troca ao vivo + URDF no RViz2 com TF coerente · `config/`, `urdf/`, print · qua 09/12
 - [ ] G2.6 entrega: main atualizada, branch entrega-tp2, tag tp2, PDF+ZIP+links no Moodle · sex 11/12
 ```
@@ -73,11 +73,11 @@ Marque `[x]` quando passou com evidência commitada, e `[!]` quando não fechou 
 |---|---|
 | seg 16/11 | Aula 5: interfaces próprias; ações pelo lado de quem usa |
 | dom 22/11 | tarefa da Aula 4 na `dev`: o pacote de interfaces, o `.msg` e o `.srv` do domínio |
-| seg 23/11 | Aula 6: o servidor da ação por dentro; **leitura do TP2** |
+| seg 23/11 | Aula 6 (publicada; sem encontro ao vivo): o servidor da ação por dentro; o TP2 |
 | dom 29/11 | tarefa da Aula 5: os três casos do exemplo, e o `.action` do projeto |
-| seg 30/11 | Aula 7: detecção treinada e métrica declarada |
+| seg 30/11 | Aula 7: a Aula 6 revisada com a turma; **leitura do TP2**; a régua antes do detector |
 | dom 06/12 | tarefa da Aula 6: o servidor e o cliente da ação do projeto, com o cancelamento |
-| seg 07/12 | Aula 8: aterrissagem do TP2 — parâmetros, launch e URDF |
+| seg 07/12 | Aula 8: o detector treinado e o rastreamento; parâmetros e URDF |
 | **sex 11/12** | **entrega no Moodle** + tag `tp2` |
 
 ## Onde gastar o tempo (e onde não)

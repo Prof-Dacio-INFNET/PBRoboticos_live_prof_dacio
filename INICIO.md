@@ -56,19 +56,22 @@ Aulas às **segundas-feiras à noite, pelo Zoom** (1h30, gravadas) · Prof. Dác
 
 ## Aula mais recente
 
-**Aula 6 — segunda, 23/11/2026 — O servidor da ação, por dentro; e o TP2, lido** <span class="pb-tag next">atual</span>
+**Aula 7 — segunda, 30/11/2026 — A Aula 6, com a turma: o servidor da ação, revisado; e a régua antes do detector** <span class="pb-tag next">atual</span>
 
-A Aula 6 teve três blocos. No primeiro, o **servidor da ação por dentro**: as três decisões (aceitar o pedido, aceitar parar, executar), a ordem dentro do laço, os três verbos de término — e três casos ao vivo: o servidor que aborta, o servidor surdo (duas linhas a menos, e nenhum erro) e a cura. No segundo, o caminho **do exemplo ao servidor do seu projeto**. No terceiro, a **leitura do TP2**: o que ele pede, e quanto disso as tarefas das Aulas 4, 5 e 6 já entregam.
+A Aula 6 foi publicada em 23/11 e estudada pelo material, sem encontro ao vivo. A Aula 7 a **revisou com a turma** — as três decisões do servidor, a ordem do laço, os três casos ao vivo (abortar, o servidor surdo, a cura), o caminho até o servidor do seu projeto e a **leitura do TP2** — e abriu o assunto seguinte: **a régua antes do detector**, com um banco de provas que mede três detectores sobre o mesmo vídeo.
 
-[Conteúdo e slides da aula](aulas/etapa04-aula06/index.md){ .md-button .md-button--primary }
-[Guia de estudo](tutoriais/estudo-aula06-servidor-acao.md){ .md-button }
+[Conteúdo e slides da Aula 7](aulas/etapa05-aula07/index.md){ .md-button .md-button--primary }
+[Página da Aula 6](aulas/etapa04-aula06/index.md){ .md-button }
 [TP2 — enunciado, checklist e gates](recursos/tp2.md){ .md-button }
 
 !!! note "Tarefa da semana: o servidor da sua ação (push na `dev` até domingo, 06/12)"
     [Guia de estudo da Aula 6](tutoriais/estudo-aula06-servidor-acao.md) → [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md): o servidor e o cliente da ação do **seu** projeto, respondendo e cancelando, com a evidência em `docs/evidencias/tp2/`.
 
-!!! note "Antes dela: as duas partes anteriores (a segunda vence domingo, 29/11)"
+!!! note "Antes dela: as duas tarefas anteriores"
     [Tarefa da Aula 4](tutoriais/tarefa-aula04-interfaces.md) — o seu pacote de interfaces, com a mensagem e o serviço — e [tarefa da Aula 5](tutoriais/tarefa-aula05-acoes.md) — o arquivo da sua ação. Sem as duas, não há o que servir.
+
+!!! note "Para adiantar (opcional): o banco de provas"
+    Na [página da Aula 7](aulas/etapa05-aula07/index.md#o-banco-de-provas-tres-detectores-uma-regua): rode os três detectores sobre o mesmo vídeo, e escreva no `PROJETO.md` qual erro dói mais no seu domínio.
 
 !!! tip "TP2: entrega na sexta, 11/12"
     O enunciado oficial está no Moodle. A página [TP2 — enunciado, checklist e gates](recursos/tp2.md) traz a versão lida em aula, com o calendário desta turma e o bloco para o seu `PROJETO.md`.

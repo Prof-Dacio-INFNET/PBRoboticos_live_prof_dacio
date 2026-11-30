@@ -272,6 +272,7 @@ Com as tarefas das Aulas 4, 5 e 6 feitas, as duas primeiras das quatro tarefas d
 | `ABORTED` com `percepcao muda`, sem você querer | a percepção de mentira não está no ar, ou publica com o tipo de outro pacote |
 | o `ros2 topic pub` reclama de tipos incompatíveis no `/vision/deteccoes` | há um launch do exemplo no ar, publicando com o tipo do `pb_interfaces`: pare-o |
 | o cliente cancela, e o resultado vem `abortada`, com `quadros=0` | faltam as duas linhas (`ReentrantCallbackGroup` e `MultiThreadedExecutor`): compare o seu `servidor_acao.py` com o do exemplo |
+| apertei `Ctrl+C` no cliente, e nada aconteceu (não apareceu `pedindo cancelamento...`) | o `Ctrl+C` não chegou ao programa. No Windows Terminal, com texto **selecionado**, `Ctrl+C` copia em vez de interromper: clique dentro do terminal, aperte `Esc` para desfazer a seleção, e aperte `Ctrl+C` de novo |
 | o arquivo de evidência ficou vazio | faltou o `2>&1` antes do `| tee -i` |
 | `Goal was rejected.` num pedido válido | já existe um pedido em curso: espere terminar |
 

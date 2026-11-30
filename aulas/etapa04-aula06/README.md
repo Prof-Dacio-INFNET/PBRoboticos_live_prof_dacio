@@ -171,7 +171,7 @@ pkill -f "aula06_percepcao/detector"
 ros2 action send_goal /varrer_cena pb_interfaces/action/VarrerCena "{duracao_s: 20.0, classe_alvo: 'tomate_maduro', minimo_para_parar: 0}"
 ```
 
-**Tem de aparecer:** `Goal accepted with ID: ...` e, uns três segundos depois, o resultado com `resumo: 'abortada: percepcao muda ha mais de 3.0s'` e `Goal finished with status: ABORTED`. No Terminal A, `[ERROR] [detector-1]: process has died` e, em vermelho, `varredura ABORTADA: sem percepcao ha mais de 3.0s`.
+**Tem de aparecer:** `Goal accepted with ID: ...` e, uns três segundos depois, o resultado com `resumo: 'abortada: percepcao muda ha mais de 3.0s'` e `Goal finished with status: ABORTED`. No Terminal A, um `Traceback` do detector terminando em `ExternalShutdownException` (é o efeito do `pkill`, e é esperado), a linha `[ERROR] [detector-1]: process has died` e, em vermelho, `varredura ABORTADA: sem percepcao ha mais de 3.0s`.
 
 O pedido era de vinte segundos, e ninguém cancelou. Foi o servidor que desistiu: esperou três segundos por uma percepção que não veio, e disse por quê. **Cancelar** é decisão de quem pediu; **abortar** é decisão do servidor. Varrer a cena sem imagem não é uma varredura ruim: é uma varredura que não está acontecendo. Para o seu projeto: o que torna a **sua** tarefa impossível no meio do caminho?
 
@@ -207,6 +207,8 @@ ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_
 ```text
 RESULTADO: total_visto=2  confianca_media=0.99  quadros=0  |  abortada: percepcao muda ha mais de 3.0s
 ```
+
+Os valores de `total_visto` e `confianca_media` mudam com o instante; o que identifica o defeito é o `quadros=0` e o `abortada`.
 
 Você pediu para cancelar — e ele respondeu "abortada: percepção muda". No Terminal A **não aparece** `cancelamento pedido`: o pedido nunca foi ouvido. E a percepção estava no ar, publicando quinze vezes por segundo: `quadros=0`. O `total_visto=2` é a última mensagem que chegou **antes** de a tarefa começar — o servidor passou três segundos olhando uma foto velha. Nenhum erro, nenhum `Traceback`: o servidor compila, roda, aceita o objetivo — e fica surdo enquanto trabalha.
 
@@ -345,6 +347,8 @@ O servidor do exemplo dorme 0,2 s por volta. Mude a constante `PERIODO_S` para `
 | o `grep -n "EXPERIMENTO"` mostra uma linha só, ou nenhuma | o arquivo já estava alterado: faça o `cp` do caso 3 e repita os dois `sed` |
 | no caso 2, o resultado veio `cancelada em ...` | o servidor antigo ainda estava rodando: `Ctrl+C` no Terminal A, e o launch de novo |
 | no caso 2, o resultado `abortada` veio antes do seu `Ctrl+C` | você esperou mais de três segundos; o defeito é o mesmo (`quadros=0`): o servidor ficou surdo até para a câmera |
+| apertei `Ctrl+C` no cliente, e nada aconteceu (não apareceu `pedindo cancelamento...`) | o `Ctrl+C` não chegou ao programa. No Windows Terminal, com texto **selecionado**, `Ctrl+C` copia em vez de interromper: clique dentro do terminal, aperte `Esc` para desfazer a seleção, e aperte `Ctrl+C` de novo |
+| no caso 3, o cliente foi até `varredura completa de 30.0s` | o `Ctrl+C` não chegou ao cliente: veja a linha acima, e repita |
 | no caso 3, o `cp` diz `No such file or directory` | o `/tmp` foi limpo: refaça o [Pegar o material](#pegar-o-material) |
 | depois da aula, o cancelamento parou de funcionar no exemplo | o arquivo ficou com as duas linhas trocadas: faça o `cp` do caso 3 |
 | `Goal was rejected.` num pedido válido | já existe uma varredura em curso: espere a anterior terminar |
