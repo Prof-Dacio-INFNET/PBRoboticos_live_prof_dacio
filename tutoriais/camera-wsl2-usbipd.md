@@ -8,6 +8,9 @@ opcional: true
 
 # Câmera USB no WSL2 com usbipd
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 > **Este guia é só para a rota WSL2.** Se o seu Ubuntu roda em **VirtualBox**, `usbipd` não se aplica: lá a webcam entra pelo Extension Pack, em *Dispositivos → Webcams*. Veja [a seção de webcam do guia do VirtualBox](setup-ros2-humble-virtualbox.md#webcam-extension-pack-nao-usbipd). Em Ubuntu **nativo**, a webcam já aparece em `/dev/video0` e nada disso é necessário.
 
 **Este guia é opcional.** Todo o material da disciplina roda sem webcam — o exemplo da Aula 3 gera a cena em código, e o caminho simulado precisa continuar funcionando de qualquer forma. Siga este tutorial quando quiser trazer ruído, iluminação e latência reais para o seu pipeline — é o elemento real do [meio termo descrito em simulação × hardware](../recursos/simulado-vs-hardware.md), e nenhuma trilha é obrigatória.
@@ -171,7 +174,7 @@ Esperado: `True (480, 640, 3)`. Se vier `False None`, volte aos passos 4 e 5 —
 Com isso funcionando, o exemplo da aula usa a câmera assim:
 
 ```bash
-ros2 launch aula03_visao visao.launch.py fonte:=webcam dispositivo:=0
+ros2 launch ex02_visao visao.launch.py fonte:=webcam dispositivo:=0
 ```
 
 E se a câmera falhar ao abrir, o nó cai sozinho para a fonte sintética em vez de morrer. Esse comportamento é intencional e é o padrão que o seu projeto deve seguir: **degradar, não quebrar**.
@@ -211,7 +214,7 @@ Peça uma combinação que esteja nessa lista. Pedir 1920×1080 a 30 fps de uma 
 webcam negociada: 640x480 MJPG @30fps (o que a camera ACEITOU, nao o que foi pedido)
 ```
 
-Se quiser comparar os dois: `ros2 launch aula03_visao visao.launch.py fonte:=webcam fourcc:=YUYV`.
+Se quiser comparar os dois: `ros2 launch ex02_visao visao.launch.py fonte:=webcam fourcc:=YUYV`.
 
 **2. O instrumento também consome.** `ros2 topic hz /camera/image_raw` é um nó **Python** que desserializa cada mensagem inteira — a 15 fps são uns 13 MB/s passando por Python. Ele não está medindo o tópico: está medindo a si mesmo se afogando. O `rqt_image_view` sob WSLg tem o mesmo problema. Meça com uma régua leve, que anda junto do pipeline mas pesa alguns bytes:
 
@@ -225,7 +228,7 @@ Se essa marcar a taxa esperada, o pipeline está saudável e quem está lento s�
 
 **4. Só então, o transporte.** Imagem crua é mensagem grande: 0,92 MB em 640×480. Numa máquina só, o ROS 2 Humble a entrega por memória compartilhada, e o segmento padrão é pequeno para ela — quadros caem sem mensagem de erro, e às vezes aparece o `A message was lost!!!`. A cura é o **perfil do Fast DDS** descrito no [guia de estudo da Aula 3, seção 2.4](estudo-aula03-visao.md#2-reproduza-o-exemplo-passo-a-passo-45-min). (Aumentar os buffers do kernel com `sysctl`, que esta página sugeria, foi testado de novo e não resolve.)
 
-E, para uma demonstração, o caminho mais seguro é sempre carregar menos: `largura` e `altura` são parâmetros do nó publicador, e `ros2 run aula03_visao publicador_camera --ros-args -p largura:=320 -p altura:=240` derruba o quadro de 900 kB para 230 kB.
+E, para uma demonstração, o caminho mais seguro é sempre carregar menos: `largura` e `altura` são parâmetros do nó publicador, e `ros2 run ex02_visao publicador_camera --ros-args -p largura:=320 -p altura:=240` derruba o quadro de 900 kB para 230 kB.
 
 ## Um atalho que vale o esforço
 

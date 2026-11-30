@@ -1,5 +1,8 @@
 # Tarefa da Aula 2 — Seus primeiros nós ROS 2 (passo a passo)
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 Este é o "esqueleto do seu TP1": um publisher, um subscriber e um serviço, no **seu** repositório. Faça na branch `dev`. **Prazo: domingo 25/10, 23h59** (push na `dev`). Tempo: ~40 min **depois** de estudar — o [guia de estudo da Aula 2](estudo-aula02-primeiros-nos.md) explica cada arquivo e cada linha que você vai mexer aqui; comece por ele. Pré-requisito: ambiente pronto (rode o [check](../recursos/check-ambiente.sh)).
 
 ## 0. Confirme o ambiente
@@ -23,7 +26,7 @@ git checkout dev
 Baixe o exemplo do repositório de material e copie o pacote para `ros2_ws/src/`:
 ```bash
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula02-comunicacao/aula02_comunicacao "$PB_WS/src/"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex01-comunicacao/ex01_comunicacao "$PB_WS/src/"
 cd "$PB_DIR"
 ```
 
@@ -32,7 +35,7 @@ cd "$PB_DIR"
 cd ros2_ws
 colcon build --symlink-install
 source install/setup.bash
-ros2 launch aula02_comunicacao comunicacao.launch.py
+ros2 launch ex01_comunicacao comunicacao.launch.py
 ```
 **Esperado:** no terminal, o `assinante` logando `[1] recebi: "frame 0: 0 objeto(s) detectado(s)"`, `[2] ...` etc.
 
@@ -45,7 +48,7 @@ rqt_graph                                # veja o grafo: publicador → /camera/
 > ⚠️ Erro nº 1: "package not found" = faltou `source install/setup.bash` **neste** terminal.
 
 ## 4. Torne o pacote SEU (renomeie)
-Renomeie a pasta e ajuste os 3 lugares onde o nome aparece (`package.xml`, `setup.py`, pasta interna). Ex.: `aula02_comunicacao` → `percepcao_meuprojeto`. Depois `rm -rf build install log && colcon build`.
+Renomeie a pasta e ajuste os 3 lugares onde o nome aparece (`package.xml`, `setup.py`, pasta interna). Ex.: `ex01_comunicacao` → `percepcao_meuprojeto`. Depois `rm -rf build install log && colcon build`.
 > Dica: se preferir, mantenha o exemplo e crie um pacote novo com `ros2 pkg create --build-type ament_python percepcao_meuprojeto`.
 
 ## 5. Modifique o publisher (algo do seu domínio)

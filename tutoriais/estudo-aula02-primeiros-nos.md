@@ -1,5 +1,8 @@
 # Guia de estudo — Aula 2: primeiros nós (tópicos e serviços)
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Semana de 19/10 a 25/10 · Etapa 2 · turma live.** A aula de 1h30 mostrou os três tijolos de comunicação do ROS 2 rodando; **este guia é onde você aprende a usá-los**. Ele é guiado pela [tarefa da Aula 2](tarefa-aula02-primeiros-nos.md) (obrigatória, prazo **domingo 25/10, 23h59**, push na `dev`) e pelo [Desafio 1](../recursos/desafios/desafio-01-comunicacao.md) (opcional). Tempo total: **2h30 a 3h30**, em duas ou três sessões — não tente fazer de uma vez só.
 
 | Sessão | O quê | Tempo | Resultado |
@@ -46,11 +49,11 @@ git branch --show-current                   # esperado: dev
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 mkdir -p "$PB_WS/src"
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula02-comunicacao/aula02_comunicacao "$PB_WS/src/"
-ls "$PB_WS/src/aula02_comunicacao"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex01-comunicacao/ex01_comunicacao "$PB_WS/src/"
+ls "$PB_WS/src/ex01_comunicacao"
 ```
 
-Esperado no `ls`: `aula02_comunicacao  launch  package.xml  resource  setup.cfg  setup.py`. Cada um tem um papel — e você vai mexer em todos eles no passo 4 da tarefa:
+Esperado no `ls`: `ex01_comunicacao  launch  package.xml  resource  setup.cfg  setup.py`. Cada um tem um papel — e você vai mexer em todos eles no passo 4 da tarefa:
 
 | Arquivo | Papel | Onde o nome do pacote aparece |
 |---|---|---|
@@ -58,15 +61,15 @@ Esperado no `ls`: `aula02_comunicacao  launch  package.xml  resource  setup.cfg 
 | `setup.py` | registra os **executáveis** em `entry_points` (é o que faz `ros2 run PKG publicador` existir) e instala o launch | `package_name` |
 | `setup.cfg` | diz ao `colcon` em que pasta instalar os executáveis | `lib/<nome>` (duas vezes) |
 | `resource/<nome>` | arquivo vazio que registra o pacote no índice do ROS | o nome do arquivo |
-| `aula02_comunicacao/` | o código Python: um arquivo por nó | o nome da pasta |
+| `ex01_comunicacao/` | o código Python: um arquivo por nó | o nome da pasta |
 | `launch/comunicacao.launch.py` | sobe os três nós com um comando | `package='…'` em cada `Node(...)` |
 
 ```bash
 # herda as variáveis
 cd "$PB_WS"
-colcon build --packages-select aula02_comunicacao --symlink-install
+colcon build --packages-select ex01_comunicacao --symlink-install
 source install/setup.bash
-ros2 launch aula02_comunicacao comunicacao.launch.py
+ros2 launch ex01_comunicacao comunicacao.launch.py
 ```
 
 Esperado (as linhas podem vir em ordem diferente):
@@ -97,7 +100,7 @@ A resposta do serviço é a frase que importa esta semana: `message='N mensagens
 
 ## 3. Anatomia do código: o que cada linha faz (30 min)
 
-Abra `aula02_comunicacao/publicador.py`. São 20 linhas e todas importam:
+Abra `ex01_comunicacao/publicador.py`. São 20 linhas e todas importam:
 
 ```python
 class Publicador(Node):                                   # todo nó é uma classe que herda de Node
@@ -121,7 +124,7 @@ Em `assinante.py`, a linha que importa é `self.create_subscription(String, '/ca
 
 Em `servico_contagem.py` há **dois** mecanismos no mesmo nó: uma subscription (para contar) e `self.create_service(Trigger, '/contagem', self._responder)`. O callback do serviço recebe `request` e `response`, preenche `response.message` e **retorna** `response`. `std_srvs/Trigger` é o serviço mais simples que existe (pedido vazio, resposta com `success` e `message`); no TP1 o `/vision/status` segue exatamente essa forma.
 
-No `setup.py`, a linha `'publicador = aula02_comunicacao.publicador:main'` lê-se "o executável `publicador` é a função `main` do módulo `aula02_comunicacao/publicador.py`". Sem essa linha, `ros2 run` e o launch não encontram o nó — e é por isso que, ao criar um nó novo no passo 6 da tarefa, o `setup.py` tem que ser editado.
+No `setup.py`, a linha `'publicador = ex01_comunicacao.publicador:main'` lê-se "o executável `publicador` é a função `main` do módulo `ex01_comunicacao/publicador.py`". Sem essa linha, `ros2 run` e o launch não encontram o nó — e é por isso que, ao criar um nó novo no passo 6 da tarefa, o `setup.py` tem que ser editado.
 
 **QoS, numa pincelada.** Publisher e subscriber precisam de configurações de qualidade compatíveis; com o `10` dos dois lados, são. Guarde só o sintoma: "publiquei, mas não chega" pode ser QoS, nome de tópico errado, tipo errado — ou o `source` que faltou. `ros2 topic info /camera/status -v` mostra o QoS de cada lado.
 
@@ -129,7 +132,7 @@ No `setup.py`, a linha `'publicador = aula02_comunicacao.publicador:main'` lê-s
 
 **O que fazer:** o pacote do exemplo, **com o seu nome**, publicando um status do seu domínio em `/camera/status`, com um **segundo subscriber** que reage só quando há objeto, o serviço `/contagem` respondendo, tudo subindo pelo launch — commitado na `dev` e com um `rqt_graph` em `docs/evidencias/aula02/`.
 
-**O que usar:** `exemplos/aula02-comunicacao/aula02_comunicacao` (copiado para o seu `ros2_ws/src/`); [renomear um pacote ROS 2](renomear-pacote-ros2.md) para o passo 4; o código do `assinante_alerta` está no passo 6 da [tarefa](tarefa-aula02-primeiros-nos.md).
+**O que usar:** `exemplos/ex01-comunicacao/ex01_comunicacao` (copiado para o seu `ros2_ws/src/`); [renomear um pacote ROS 2](renomear-pacote-ros2.md) para o passo 4; o código do `assinante_alerta` está no passo 6 da [tarefa](tarefa-aula02-primeiros-nos.md).
 
 **Como adequar ao seu projeto:** o nome do pacote vem do seu projeto (`percepcao_entregador`, `visao_sentinela`…); o texto publicado descreve o que o **seu** robô vai perceber ("2 caixa(s) na prateleira", "porta aberta"); a regra do alerta é a regra que faria sentido para o seu robô.
 
@@ -164,7 +167,7 @@ Responda sem olhar; depois abra a resposta.
 
 | Sintoma | Causa provável | Cura |
 |---|---|---|
-| `Package 'aula02_comunicacao' not found` | faltou `source install/setup.bash` **neste** terminal | `cd "$PB_WS" && source install/setup.bash` |
+| `Package 'ex01_comunicacao' not found` | faltou `source install/setup.bash` **neste** terminal | `cd "$PB_WS" && source install/setup.bash` |
 | editou Python, nada mudou | build sem `--symlink-install`, ou editou fora de `src/` | `colcon build --symlink-install`; edite só em `src/` |
 | `libexec directory .../lib/<pacote> does not exist` | renomeou o pacote e esqueceu o `setup.cfg` | [renomear um pacote ROS 2](renomear-pacote-ros2.md); `rm -rf build install log` e recompile |
 | `No executable found` | nó novo sem linha no `entry_points` do `setup.py` | adicione a linha e `colcon build` |

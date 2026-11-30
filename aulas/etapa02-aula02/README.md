@@ -1,10 +1,13 @@
 # Aula 2 — Ambiente conferido; primeiros nós: tópicos e serviços
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Segunda, 19/10/2026 · Zoom · 1h30 · Etapa 2 · turma live**
 
 [:material-file-pdf-box: Slides da Aula 2 (PDF)](apresentacao-aula02.pdf){ .md-button .md-button--primary }
 [:material-book-open-variant: Guia de estudo da Aula 2](../../tutoriais/estudo-aula02-primeiros-nos.md){ .md-button }
-[:material-code-tags: Exemplo `aula02-comunicacao`](../../exemplos/aula02-comunicacao/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex01-comunicacao`](../../exemplos/ex01-comunicacao/index.md){ .md-button }
 
 ## Cenas dos últimos episódios
 
@@ -28,7 +31,7 @@ A discussão central é **quando usar tópico e quando usar serviço**. Fluxo co
 
 ## Exemplo da aula
 
-O pacote [`aula02-comunicacao`](../../exemplos/aula02-comunicacao/index.md) tem os três nós e um launch. O serviço `/contagem` responde quantas mensagens passaram — é o embrião direto do `/vision/status`, e vale rodar `ros2 service call /contagem ...` para sentir a diferença entre perguntar e ouvir.
+O pacote [`ex01-comunicacao`](../../exemplos/ex01-comunicacao/index.md) tem os três nós e um launch. O serviço `/contagem` responde quantas mensagens passaram — é o embrião direto do `/vision/status`, e vale rodar `ros2 service call /contagem ...` para sentir a diferença entre perguntar e ouvir.
 
 ## Baixar o material desta aula
 
@@ -45,14 +48,14 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) copiar o pacote desta aula para dentro do SEU projeto
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula02-comunicacao/aula02_comunicacao \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex01-comunicacao/ex01_comunicacao \
       "$PB_WS/src/"
 
 # 3) compilar no SEU workspace
 cd "$PB_WS"
-colcon build --packages-select aula02_comunicacao --symlink-install
+colcon build --packages-select ex01_comunicacao --symlink-install
 source install/setup.bash
-ros2 launch aula02_comunicacao comunicacao.launch.py
+ros2 launch ex01_comunicacao comunicacao.launch.py
 ```
 
 **Ponto de controle (quem replicou):** cole no chat a resposta do `ros2 service call /contagem …`.

@@ -1,5 +1,8 @@
 # Guia de estudo — Aula 3: imagem no grafo e segmentação por cor
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Semanas de 26/10 a 08/11 · Etapa 2 · turma live.** A aula de 1h30 leu o TP1 e mostrou o pipeline `câmera → segmentação → contagem → serviço` rodando; **este guia é onde você aprende a construir o seu**. Ele é guiado pela [tarefa da Aula 3](tarefa-aula03-visao.md) em duas partes (Parte A até **domingo 01/11**, Parte B até **domingo 08/11**, push na `dev`), pelo [TP1](../recursos/tp1.md) e pelo [Desafio 2](../recursos/desafios/desafio-02-visao.md) (opcional). Tempo total: **3h a 4h**, em três sessões — e a semana de 02/11, sem aula, existe para a terceira.
 
 | Sessão | O quê | Tempo | Resultado |
@@ -19,7 +22,7 @@
 |---|---|---|---|
 | [Página da Aula 3](../aulas/etapa02-aula03/index.md) | Partes 1 e 2 | 10 | por que a QoS padrão é errada para câmera; por que HSV; onde o vermelho mora |
 | [TP1 — enunciado, checklist e gates](../recursos/tp1.md) | inteira | 10 | o que entregar em 13/11; o checklist de verificação por subcompetência; as datas dos sete gates |
-| [README do exemplo `aula03-visao`](../exemplos/aula03-visao/index.md) | "Rodar", "Fontes de imagem", "Ajustar sem tocar no código", "Onde editar o quê" | 8 | o que cada nó faz; qual arquivo editar para cada mudança |
+| [README do exemplo `ex02-visao-por-cor`](../exemplos/ex02-visao-por-cor/index.md) | "Rodar", "Fontes de imagem", "Ajustar sem tocar no código", "Onde editar o quê" | 8 | o que cada nó faz; qual arquivo editar para cada mudança |
 | Docs do Humble — [About QoS settings](https://docs.ros.org/en/humble/Concepts/Intermediate/About-Quality-of-Service-Settings.html) | "QoS policies" e "QoS compatibilities" | 7 | o que `RELIABLE`, `BEST_EFFORT`, `KEEP_LAST` e `depth` significam; quais pares se conectam |
 
 Dois conceitos que organizam tudo. **Tópico de imagem é fluxo**: a mensagem perdida já nasceu velha, por isso `BEST_EFFORT` + `KEEP_LAST(1)`; e perfis incompatíveis não dão erro — dão silêncio. **Cor é matiz, não RGB**: em HSV, "é vermelho" é uma faixa estreita em H, e a luz vira tolerância em V; no OpenCV H vai de 0 a 179 e o vermelho ocupa as duas pontas.
@@ -37,22 +40,22 @@ export PB_WS="$PB_DIR/ros2_ws"
 cd "$PB_DIR" && git checkout dev && git pull
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula03-visao/aula03_visao "$PB_WS/src/"
-ls "$PB_WS/src/aula03_visao"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex02-visao-por-cor/ex02_visao "$PB_WS/src/"
+ls "$PB_WS/src/ex02_visao"
 ```
 
-Esperado: `aula03_visao  config  launch  package.xml  resource  setup.cfg  setup.py`. Dentro de `aula03_visao/` (o módulo Python): `publicador_camera.py`, `ponte.py`, `segmentador_hsv.py`, `monitor.py`, `amostrar_hsv.py`.
+Esperado: `ex02_visao  config  launch  package.xml  resource  setup.cfg  setup.py`. Dentro de `ex02_visao/` (o módulo Python): `publicador_camera.py`, `ponte.py`, `segmentador_hsv.py`, `monitor.py`, `amostrar_hsv.py`.
 
 **2.1 — Antes do ROS: o miolo de visão sem ROS.** É a forma mais rápida de ver o que o pipeline faz e de conferir que o seu OpenCV está são:
 
 ```bash
-cd /tmp/PBRoboticos_live_prof_dacio/exemplos/aula03-visao && python3 teste_offline.py    # roda na cópia do material; não precisa do seu workspace
+cd /tmp/PBRoboticos_live_prof_dacio/exemplos/ex02-visao-por-cor && python3 teste_offline.py    # roda na cópia do material; não precisa do seu workspace
 ```
 
 Esperado (não abre janela nenhuma — serve em qualquer rota):
 
 ```text
-(limiares lidos de aula03_visao/config/segmentacao.yaml)
+(limiares lidos de ex02_visao/config/segmentacao.yaml)
 autoteste de sugerir_faixas: ok
 
 frame   0: 2 objeto(s) vermelho(s) -> ok
@@ -61,7 +64,7 @@ frame   5: 2 objeto(s) vermelho(s) -> ok
 frame  15: 1 objeto(s) vermelho(s) -> ATENCAO (sobreposicao/borda)
 …
 frames fora do esperado: 2/12 (alguns são normais quando os dois círculos se sobrepõem)
-PNGs em /tmp/aula03_frame.png e /tmp/aula03_mascara.png
+PNGs em /tmp/ex02_frame.png e /tmp/ex02_mascara.png
 ```
 
 Dois vermelhos encontrados, o distrator azul ignorado, e **dois quadros com contagem 1**: é a oclusão aparecendo antes mesmo do ROS 2 entrar em cena (seção 5). Abra os dois PNGs. Se der `ModuleNotFoundError: cv2`: `sudo apt install python3-opencv` (pelo **apt**, nunca `pip install opencv-python` fora de um venv — a seção 7 explica o porquê).
@@ -70,8 +73,8 @@ Dois vermelhos encontrados, o distrator azul ignorado, e **dois quadros com cont
 
 ```bash
 cd "$PB_WS"
-colcon build --packages-select aula03_visao --symlink-install && source install/setup.bash
-ros2 launch aula03_visao visao.launch.py
+colcon build --packages-select ex02_visao --symlink-install && source install/setup.bash
+ros2 launch ex02_visao visao.launch.py
 ```
 
 Esperado no log, duas linhas que importam:
@@ -158,16 +161,16 @@ Nada foi recompilado nem reiniciado. O que mudou não estava no código — esta
 **2.7 — Medir em vez de chutar.** Com o pipeline no ar:
 
 ```bash
-ros2 run aula03_visao amostrar_hsv                # clique 4–6 vezes num círculo vermelho (inclusive na borda escura); tecle q
+ros2 run ex02_visao amostrar_hsv                # clique 4–6 vezes num círculo vermelho (inclusive na borda escura); tecle q
 ```
 
-Esperado ao sair: um bloco de YAML com `h_min`/`h_max` e, para o vermelho, `h_min2`/`h_max2` — o amostrador detecta o vão no círculo de matiz e devolve as duas faixas. Sem janela gráfica: `ros2 run aula03_visao amostrar_hsv --ros-args -p imagem:=/caminho/foto.jpg`, ou, na cópia do material, `python3 teste_offline.py /caminho/foto.jpg`.
+Esperado ao sair: um bloco de YAML com `h_min`/`h_max` e, para o vermelho, `h_min2`/`h_max2` — o amostrador detecta o vão no círculo de matiz e devolve as duas faixas. Sem janela gráfica: `ros2 run ex02_visao amostrar_hsv --ros-args -p imagem:=/caminho/foto.jpg`, ou, na cópia do material, `python3 teste_offline.py /caminho/foto.jpg`.
 
 Terminou a sessão 1? Faça o **Passo 3 da tarefa** (declaração do G1.1 no `PROJETO.md`) e dê o push da Parte A.
 
 ## 3. Anatomia do código: os cinco arquivos (40 min)
 
-Abra cada arquivo em `src/aula03_visao/aula03_visao/` e procure as linhas citadas. O objetivo é saber **onde mexer** na Parte B.
+Abra cada arquivo em `src/ex02_visao/ex02_visao/` e procure as linhas citadas. O objetivo é saber **onde mexer** na Parte B.
 
 **`publicador_camera.py` — a boca do pipeline.** Três coisas para localizar: (1) `QOS_SENSOR = QoSProfile(reliability=BEST_EFFORT, history=KEEP_LAST, depth=1)` — o perfil de sensor, usado no `create_publisher`; (2) `frame_sintetico()` — a cena desenhada em código: dois círculos vermelhos em órbitas diferentes e um distrator azul; **é aqui que você desenha os seus dois objetos** se não tiver câmera; (3) `tick()` — chamado pelo timer a `1/fps`, publica `para_msg(frame, stamp=now)`. Repare no timer com relógio `STEADY_TIME`: o relógio de parede do WSL2 pode saltar, o monotônico não. E em `negociar_webcam()`: pedir `MJPG` 640×480 **antes** de capturar é o que evita 3 fps silenciosos pela USB.
 
@@ -197,7 +200,7 @@ self.pub_cont = {n: self.create_publisher(Int32, f'/vision/contagem/{n}', 10) fo
 
 **O que fazer:** o pipeline do exemplo, **com o seu nome**, detectando **as duas classes do seu domínio**, com os limiares medidos e em YAML, o `/vision/status` falando a língua do seu projeto, a taxa medida e interpretada, a oclusão registrada — tudo commitado na `dev`, com as evidências em `docs/evidencias/aula03/` e o `PROJETO.md` com o G1.1 declarado e os gates marcados.
 
-**O que usar:** `exemplos/aula03-visao/` (copiado para o seu `ros2_ws/src/`); [renomear um pacote ROS 2](renomear-pacote-ros2.md); o trecho de duas classes da seção 3; o `amostrar_hsv` e o `teste_offline.py` para os limiares; a [página do TP1](../recursos/tp1.md) para a declaração e os gates.
+**O que usar:** `exemplos/ex02-visao-por-cor/` (copiado para o seu `ros2_ws/src/`); [renomear um pacote ROS 2](renomear-pacote-ros2.md); o trecho de duas classes da seção 3; o `amostrar_hsv` e o `teste_offline.py` para os limiares; a [página do TP1](../recursos/tp1.md) para a declaração e os gates.
 
 **Como adequar ao seu projeto:** as duas classes vêm do domínio que você declarou (tampa azul × tampa verde, maduro × verde, capacete × colete…); a cena — sintética, foto, vídeo ou webcam — é a que você consegue sustentar até 13/11; a frase do `/vision/status` é a que o usuário do seu sistema gostaria de ler.
 

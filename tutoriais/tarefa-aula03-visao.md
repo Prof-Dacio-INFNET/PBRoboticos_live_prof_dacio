@@ -11,6 +11,9 @@ vira_no_tp: "TP1 itens 1, 3 e 4 — gates G1.1 a G1.4"
 
 # Tarefa da Aula 3 — pipeline de visão do seu projeto
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Publicada em 26/10/2026 · Parte A até domingo 01/11, 23h59 · Parte B até domingo 08/11, 23h59 · push na `dev`**
 
 Esta tarefa não é um exercício avulso: o que você entregar aqui é, quase sem modificação, o que o **TP1 cobra nos itens 3 e 4** em 13/11, e ela fecha os gates **G1.1 a G1.4**. Ela vem em duas partes porque a semana de 02/11 não tem aula: a Parte B é a **tarefa guiada** dessa semana. Tempo: ~1h30 para a Parte A e ~2h30 para a Parte B, **depois** de estudar — o [guia de estudo da Aula 3](estudo-aula03-visao.md) explica cada arquivo que você vai mexer; comece por ele.
@@ -47,10 +50,10 @@ export PB_WS="$PB_DIR/ros2_ws"
 
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula03-visao/aula03_visao "$PB_WS/src/percepcao_meu_projeto"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex02-visao-por-cor/ex02_visao "$PB_WS/src/percepcao_meu_projeto"
 cd "$PB_WS"
-colcon build --packages-select aula03_visao --symlink-install && source install/setup.bash
-ros2 launch aula03_visao visao.launch.py            # ainda com o nome do exemplo: primeiro rode, depois renomeie
+colcon build --packages-select ex02_visao --symlink-install && source install/setup.bash
+ros2 launch ex02_visao visao.launch.py            # ainda com o nome do exemplo: primeiro rode, depois renomeie
 ```
 
 Escolha um nome que descreva o seu domínio, não a aula: `percepcao_estoque`, `visao_pomar`, `deteccao_epi`. O nome do pacote é a primeira coisa que o avaliador lê. Renomeie nos **cinco lugares** — a pasta do módulo Python, `<name>` no `package.xml`, `package_name` e os `entry_points` no `setup.py`, `resource/<nome>` e o **`setup.cfg`** (`script_dir`/`install_scripts`) — seguindo [renomear um pacote ROS 2](renomear-pacote-ros2.md). Toda edição acontece em `src/`; `build/` e `install/` são gerados.
@@ -111,7 +114,7 @@ Para descobrir os limiares HSV do seu objeto, não chute. Meça:
 ```bash
 ros2 run percepcao_meu_projeto amostrar_hsv          # ao vivo, com o pipeline rodando: clique no objeto, tecle q, cole o YAML
 ros2 run percepcao_meu_projeto amostrar_hsv --ros-args -p imagem:=/caminho/foto.jpg   # sobre uma foto
-cd /tmp/PBRoboticos_live_prof_dacio/exemplos/aula03-visao && python3 teste_offline.py /caminho/foto.jpg   # nem precisa do ROS 2 no ar
+cd /tmp/PBRoboticos_live_prof_dacio/exemplos/ex02-visao-por-cor && python3 teste_offline.py /caminho/foto.jpg   # nem precisa do ROS 2 no ar
 ```
 
 Clique em vários pontos do objeto, **inclusive nas partes em sombra**: a faixa precisa cobrir o objeto real, não o objeto bem iluminado. Ao sair, o nó imprime o bloco de YAML pronto. Lembre da armadilha do vermelho: no OpenCV o matiz vai de **0 a 179**, e o vermelho ocupa as duas pontas — precisa de duas faixas (`h_min`/`h_max` e `h_min2`/`h_max2`).

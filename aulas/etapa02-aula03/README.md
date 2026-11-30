@@ -1,11 +1,14 @@
 # Aula 3 — O TP1, lido; e a imagem no grafo
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Segunda, 26/10/2026 · Zoom · 1h30 · Etapa 2 · turma live**
 
 [:material-file-pdf-box: Slides da Aula 3 (PDF)](apresentacao-aula03.pdf){ .md-button .md-button--primary }
 [:material-book-open-variant: Guia de estudo da Aula 3](../../tutoriais/estudo-aula03-visao.md){ .md-button }
 [:material-clipboard-text: TP1 — enunciado, checklist e gates desta turma](../../recursos/tp1.md){ .md-button }
-[:material-code-tags: Exemplo `aula03-visao`](../../exemplos/aula03-visao/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex02-visao-por-cor`](../../exemplos/ex02-visao-por-cor/index.md){ .md-button }
 
 ## Cenas dos últimos episódios
 
@@ -72,14 +75,14 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) copiar o pacote desta aula para dentro do SEU projeto
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula03-visao/aula03_visao \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex02-visao-por-cor/ex02_visao \
       "$PB_WS/src/"
 
 # 3) compilar no SEU workspace
 cd "$PB_WS"
-colcon build --packages-select aula03_visao --symlink-install
+colcon build --packages-select ex02_visao --symlink-install
 source install/setup.bash
-ros2 launch aula03_visao visao.launch.py          # fonte sintética: não precisa de webcam
+ros2 launch ex02_visao visao.launch.py          # fonte sintética: não precisa de webcam
 ```
 
 Em outro terminal (com `source install/setup.bash`):

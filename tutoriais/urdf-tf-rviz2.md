@@ -68,7 +68,7 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) copiar para dentro do SEU projeto
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula09-urdf/meu_robo_description \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex06-urdf/meu_robo_description \
       "$PB_WS/src/"
 
 # 3) compilar

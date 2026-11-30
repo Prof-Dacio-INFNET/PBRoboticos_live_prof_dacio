@@ -1,5 +1,8 @@
 # Guia de estudo — Aula 6: o servidor da ação, por dentro
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Semana de 23/11 a 06/12 · Etapa 4 · turma live.** A aula de 1h30 teve três blocos: o servidor da ação por dentro, o caminho até o servidor do seu projeto, e a leitura do TP2. Aqui você reproduz o primeiro bloco no seu repositório, lê o servidor com perguntas na mão, e chega pronto à [tarefa da Aula 6](tarefa-aula06-servidor-acao.md). Tempo total: **1h15 a 1h30**, numa sessão.
 
 | O quê | Tempo | Resultado |
@@ -29,7 +32,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-sed -n '1,17p' "$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
+sed -n '1,17p' "$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
 ```
 
 **Tem de aparecer:** o comentário que começa com `Servidor da action VarrerCena` e termina falando das duas linhas. Se der `No such file`, o exemplo ainda não está no seu workspace: faça antes a seção 2 do [guia de estudo da Aula 5](estudo-aula05-acoes.md#2-reproduza-o-exemplo-passo-a-passo-45-min).
@@ -50,7 +53,7 @@ Os blocos estão na página da aula, na ordem; cada um diz em que terminal roda 
 ```bash
 # ── Terminal B · com o servidor SURDO no ar no Terminal A ──
 ros2 param set /servidor_varredura timeout_percepcao_s 60.0
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=8.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=8.0 -p classe_alvo:=tomate_maduro
 ```
 
 Aperte `Ctrl+C` dois segundos depois de `objetivo aceito`. **Tem de aparecer:** `Set parameter successful`; depois do seu `Ctrl+C`, `pedindo cancelamento...`; e, só aos oito segundos, `RESULTADO: ... quadros=0  |  varredura completa de 8.0s`. O pedido de cancelamento foi **ignorado**, e a tarefa foi até o fim. Num robô que se move, são seis segundos andando depois de mandarem parar.
@@ -64,7 +67,7 @@ Com o arquivo original de volta, leia cada trecho com a pergunta ao lado. O `sed
 ```bash
 # ── Terminal B · herda as variáveis da seção 1 ────────
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está na seção 1}"
-F="$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
+F="$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
 sed -n '50,55p' "$F"
 sed -n '68,99p' "$F"
 sed -n '120,173p' "$F"

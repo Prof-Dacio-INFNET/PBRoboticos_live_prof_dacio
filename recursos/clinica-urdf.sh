@@ -62,7 +62,7 @@ if [ -z "$PKG" ]; then
   echo ""
   echo "  >>> GRUPO B — sem modelo. Ou você não está na raiz do ros2_ws,"
   echo "      ou ainda não copiou/criou o pacote. O exemplo pronto é:"
-  echo "      exemplos/aula09-urdf/meu_robo_description"
+  echo "      exemplos/ex06-urdf/meu_robo_description"
   exit 0
 fi
 ok "pacote encontrado: $PKG"

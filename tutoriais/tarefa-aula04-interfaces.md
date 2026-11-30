@@ -10,6 +10,9 @@ vira_no_tp: "TP2 — pacote de interfaces, .msg e .srv do domínio"
 
 # Tarefa da Aula 4 — as interfaces do seu projeto
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Publicada em 09/11/2026 · apresentada na Aula 5 (16/11) · prazo domingo 22/11, 23h59 · push na `dev`**
 
 !!! note "Parte 1 da tarefa da semana de 16/11"
@@ -17,7 +20,7 @@ vira_no_tp: "TP2 — pacote de interfaces, .msg e .srv do domínio"
 
 ## Cenas dos últimos episódios
 
-Na Aula 3 o seu sistema passou a publicar um `Int32` em `/vision/contagem` e a responder ao `/vision/status` com um `Trigger`. Na Aula 4 sobrou um incômodo — o número preso dentro da frase do serviço —, e na Aula 5 (16/11) você viu a saída: o limite do tipo pronto ("dois o quê?") e os dois pacotes do exemplo rodando, `pb_interfaces` (só definições) e `aula06_percepcao` (os nós). O [guia de estudo da Aula 4](estudo-aula04-interfaces.md) reproduz esse exemplo no seu repositório; **faça o guia antes desta tarefa**.
+Na Aula 3 o seu sistema passou a publicar um `Int32` em `/vision/contagem` e a responder ao `/vision/status` com um `Trigger`. Na Aula 4 sobrou um incômodo — o número preso dentro da frase do serviço —, e na Aula 5 (16/11) você viu a saída: o limite do tipo pronto ("dois o quê?") e os dois pacotes do exemplo rodando, `pb_interfaces` (só definições) e `ex03_percepcao` (os nós). O [guia de estudo da Aula 4](estudo-aula04-interfaces.md) reproduz esse exemplo no seu repositório; **faça o guia antes desta tarefa**.
 
 ## As quatro perguntas
 
@@ -52,7 +55,7 @@ cd "$PB_DIR" && git checkout dev
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git /tmp/PBRoboticos_live_prof_dacio
 cd "$PB_WS/src"
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/pb_interfaces "$PB_IFACE"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/pb_interfaces "$PB_IFACE"
 rm -rf "$PB_IFACE/action" "$PB_IFACE/msg/ComandoMovimento.msg"
 sed -i "s/pb_interfaces/$PB_IFACE/g" "$PB_IFACE/package.xml" "$PB_IFACE/CMakeLists.txt"
 sed -i '/ComandoMovimento.msg/d; /VarrerCena.action/d' "$PB_IFACE/CMakeLists.txt"
@@ -124,7 +127,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula03_visao visao.launch.py     # ← troque: o SEU pacote e o SEU launch
+ros2 launch ex02_visao visao.launch.py     # ← troque: o SEU pacote e o SEU launch
 ```
 
 ```bash

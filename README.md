@@ -11,7 +11,7 @@ gh repo clone Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio
 - `aulas/` — por aula: roteiro, PDF da apresentação e arquivos usados em sala (ex.: `etapa02-aula03/`)
 - `tutoriais/` — guias de ambiente (ROS 2 Humble no WSL2 **ou** no VirtualBox, workspace/colcon, câmera), processo (GitHub e entregas, uso de IA) e as tarefas semanais
 - `recursos/` — o que estrutura o projeto do semestre: catálogo de projetos, derivações e aplicações, simulação × hardware real, gates de cada TP, desafios opcionais e `check-ambiente.sh`
-- `exemplos/` — pacotes ROS 2 prontos para rodar, por aula (`aula02-comunicacao`, `aula03-visao`) e por TP (`tp1…tp5`), sob licença MIT
+- `exemplos/` — pacotes ROS 2 prontos para rodar, por aula (`ex01-comunicacao`, `ex02-visao-por-cor`) e por TP (`tp1…tp5`), sob licença MIT
 - `cheatsheets/` — consulta rápida de comandos (ROS 2, colcon, git, OpenCV, Gazebo…)
 
 ## Regras de entrega (resumo — o oficial está no Moodle)

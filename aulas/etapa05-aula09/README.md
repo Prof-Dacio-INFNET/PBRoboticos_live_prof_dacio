@@ -7,7 +7,7 @@
 **Terça, 15/09/2026 · sala SJ205 · Etapa 5 (14/09–26/09)**
 
 [:material-file-pdf-box: Slides da Aula 9 (PDF)](apresentacao-aula09.pdf){ .md-button .md-button--primary }
-[:material-code-tags: Exemplo `aula09-metrica`](../../exemplos/aula09-metrica/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex05-banco-de-provas`](../../exemplos/ex05-banco-de-provas/index.md){ .md-button }
 [:material-cube-outline: Tutorial de URDF e TF](../../tutoriais/urdf-tf-rviz2.md){ .md-button }
 
 !!! warning "Esta aula carrega dois gates, e o TP2 vence em 25/09"
@@ -38,14 +38,14 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) o banco de provas de detectores (não precisa de ROS 2 nem de câmera)
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula09-metrica \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex05-banco-de-provas \
       "$PB_DIR/"
 
 # 3) o modelo do robô, para a clínica de URDF da segunda metade
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula09-urdf/meu_robo_description \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex06-urdf/meu_robo_description \
       "$PB_WS/src/"
 
-cd "$PB_DIR/aula09-metrica"
+cd "$PB_DIR/ex05-banco-de-provas"
 python3 gerar_video.py
 python3 avaliar.py
 ```
@@ -93,7 +93,7 @@ Isso não substitui dado real. Substitui a falta dele no dia em que você precis
 ## Parte 3 — Mão na massa: o banco de provas
 
 ```bash
-cd "$PB_DIR/aula09-metrica"
+cd "$PB_DIR/ex05-banco-de-provas"
 python3 gerar_video.py      # cena.avi + rotulos.csv
 python3 avaliar.py
 ```
@@ -111,8 +111,8 @@ O resultado dos três detectores:
 
 | detector | alvo mantido | falso positivo | custo relativo |
 |---|---|---|---|
-| `hsv_ingenuo` | 65,7% | 43,3% | linha de base |
-| `hsv_com_area` | 94,3% | 6,7% | igual (às vezes mais barato) |
+| `hsv_ingenuo` | 66,2% | 43,3% | linha de base |
+| `hsv_com_area` | 94,8% | 6,7% | igual (às vezes mais barato) |
 | `hsv_adaptativo` | **100,0%** | 10,0% | ~40% mais caro |
 
 As duas primeiras colunas são **determinísticas**: rodando de novo, saem idênticas. A terceira não — e por que ela não sai é o assunto da próxima seção.
@@ -136,22 +136,22 @@ Abra o vídeo do `hsv_ingenuo` e vá ao quadro 90: dá para **ver** o instante e
 
 ### A média esconde onde falhou
 
-O `hsv_ingenuo` marca 65,7%, o que soa como "funciona na maior parte do tempo". O detalhamento por trecho conta outra história:
+O `hsv_ingenuo` marca 66,2%, o que soa como "funciona na maior parte do tempo". O detalhamento por trecho conta outra história:
 
 ```
     normal               100.0% mantido
     oclusao              alvo ausente; 13 falso(s) positivo(s) em 30
     distrator vermelho     0.0% mantido      <---
-    luz caindo            86.7% mantido
+    luz caindo            87.8% mantido
 ```
 
 Não é um detector que erra um pouco em todo lugar. É um detector que funciona **perfeitamente** até encontrar uma mancha vermelha maior, e então erra **100% do tempo**.
 
-Essas duas situações produzem o mesmo 65,7% e exigem decisões opostas: erro espalhado sugere afinar parâmetros; erro concentrado sugere que uma hipótese do método está errada. **Média é um resumo; modo de falha é o que você precisa saber.** Por isso o relatório do TP2 pede a métrica **e** onde ela falha.
+Essas duas situações produzem o mesmo 66,2% e exigem decisões opostas: erro espalhado sugere afinar parâmetros; erro concentrado sugere que uma hipótese do método está errada. **Média é um resumo; modo de falha é o que você precisa saber.** Por isso o relatório do TP2 pede a métrica **e** onde ela falha.
 
 ### Cada ideia compra uma quantidade mensurável
 
-Trocar "a maior mancha vermelha" por "a mancha do tamanho esperado" é **uma linha** de código conceitualmente diferente — e levou 65,7% para 94,3%, sem custo de tempo. Adaptar o limiar de brilho ao brilho médio da cena levou para 100%, e custou 45% mais CPU.
+Trocar "a maior mancha vermelha" por "a mancha do tamanho esperado" é **uma linha** de código conceitualmente diferente — e levou 66,2% para 94,8%, sem custo de tempo. Adaptar o limiar de brilho ao brilho médio da cena levou para 100%, e custou 45% mais CPU.
 
 Repare no que isso permite: você passa a saber **quanto vale** cada complicação que adiciona. Sem a régua, as três versões seriam igualmente defensáveis num relatório.
 

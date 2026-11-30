@@ -1,6 +1,9 @@
 # Renomear um pacote ROS 2 (`ament_python`) sem quebrar nada
 
-Copiar um exemplo da aula e renomear para o seu domínio é o fluxo padrão desta disciplina — é assim que `aula03_visao` vira `percepcao_pomar`. A operação parece trivial e tem uma armadilha específica: o nome do pacote está escrito em **mais lugares do que parece**, e cada lugar esquecido produz um erro diferente, em um momento diferente, com uma mensagem que não menciona a renomeação.
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
+Copiar um exemplo da aula e renomear para o seu domínio é o fluxo padrão desta disciplina — é assim que `ex02_visao` vira `percepcao_pomar`. A operação parece trivial e tem uma armadilha específica: o nome do pacote está escrito em **mais lugares do que parece**, e cada lugar esquecido produz um erro diferente, em um momento diferente, com uma mensagem que não menciona a renomeação.
 
 Esta página é a referência única para essa operação. Vale para qualquer pacote `ament_python` — os da aula, os do seu TP, e os que você vai clonar depois.
 

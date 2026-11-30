@@ -1,5 +1,8 @@
 # Guia de estudo — Aula 5: ações, pelo lado de quem usa
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Semana de 16/11 a 29/11 · Etapa 4 · turma live.** A aula de 1h30 teve dois blocos: as interfaces próprias e as ações. As interfaces têm o seu próprio guia — o [guia de estudo da Aula 4](estudo-aula04-interfaces.md) — e ele vem **antes** deste. Aqui você reproduz o bloco das ações no seu repositório, e chega pronto à [tarefa da Aula 5](tarefa-aula05-acoes.md). Tempo total: **1h30 a 2h**, numa sessão.
 
 | O quê | Tempo | Resultado |
@@ -26,7 +29,7 @@ Sobre os blocos de comando: cada bloco diz, na primeira linha, em qual terminal 
 |---|---|---|---|
 | [Página da Aula 5](../aulas/etapa04-aula05/index.md) | Bloco 2 | 10 | onde o serviço quebra; as três partes de uma ação; os quatro fins |
 | Docs do Humble — [Understanding actions](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html) | inteiro (é com o `turtlesim`; leia sem rodar) | 10 | o que `ros2 action list`, `info` e `send_goal` fazem |
-| [README do exemplo `aula07-acoes`](../exemplos/aula07-acoes/index.md) | até "Os experimentos" | 5 | o que o servidor do exemplo aceita, recusa e devolve |
+| [README do exemplo `ex04-acoes`](../exemplos/ex04-acoes/index.md) | até "Os experimentos" | 5 | o que o servidor do exemplo aceita, recusa e devolve |
 
 A ideia que organiza tudo: **uma ação é um objetivo com vida própria.** Ele é aceito ou rejeitado, avisa do progresso enquanto acontece, termina com um resultado e um estado — e pode ser cancelado no meio. Serviço lento não faz nenhuma dessas coisas.
 
@@ -34,7 +37,7 @@ A ideia que organiza tudo: **uma ação é um objetivo com vida própria.** Ele 
 
 Você trabalha **no seu repositório**, na branch `dev`.
 
-**2.1 — Baixar, copiar e compilar.** Se você já fez o guia da Aula 4, o `pb_interfaces` e o `aula06_percepcao` já estão no seu workspace; o bloco copia de novo sem problema, e traz o terceiro pacote.
+**2.1 — Baixar, copiar e compilar.** Se você já fez o guia da Aula 4, o `pb_interfaces` e o `ex03_percepcao` já estão no seu workspace; o bloco copia de novo sem problema, e traz o terceiro pacote.
 
 ```bash
 # ── Terminal B · uma vez por terminal · UMA LINHA POR VEZ a partir do colcon ──
@@ -47,11 +50,11 @@ cd "$PB_DIR" && git checkout dev && git pull
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git /tmp/PBRoboticos_live_prof_dacio
 M=/tmp/PBRoboticos_live_prof_dacio/exemplos
-cp -r "$M/aula06-interfaces/pb_interfaces" "$M/aula06-interfaces/aula06_percepcao" "$M/aula07-acoes/aula07_acoes" "$PB_WS/src/"
+cp -r "$M/ex03-interfaces/pb_interfaces" "$M/ex03-interfaces/ex03_percepcao" "$M/ex04-acoes/ex04_acoes" "$PB_WS/src/"
 cd "$PB_WS"
 colcon build --packages-select pb_interfaces
 source install/setup.bash
-colcon build --packages-select aula06_percepcao aula07_acoes --symlink-install
+colcon build --packages-select ex03_percepcao ex04_acoes --symlink-install
 source install/setup.bash
 ros2 interface list | grep pb_interfaces
 ```
@@ -67,7 +70,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 Esperado: `servidor da action 'varrer_cena' no ar` e `detector no ar - classe='tomate_maduro'`. O launch sobe **dois** nós: a percepção e o servidor da ação.
@@ -107,7 +110,7 @@ Esperado: `Goal was rejected.` (e, no Terminal A, `objetivo REJEITADO: duracao_s
 
 ```bash
 # ── Terminal B · o cliente ocupa o terminal; depois de uns cinco segundos, Ctrl+C UMA vez ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
 ```
 
 Esperado: `objetivo aceito - acompanhando (Ctrl+C cancela)`, o feedback a cada 0,2 s e, depois do `Ctrl+C`, `pedindo cancelamento...` e `RESULTADO: total_visto=2 ... | cancelada em N.Ns`. No Terminal A: `cancelamento pedido - aceitando` e `varredura CANCELADA em N.Ns`. O resultado parcial voltou: o servidor parou porque **aceitou** parar.
@@ -116,7 +119,7 @@ Esperado: `objetivo aceito - acompanhando (Ctrl+C cancela)`, o feedback a cada 0
 
 ```bash
 # ── Terminal B · o cliente ocupa o terminal por vinte segundos ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=20.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=20.0 -p classe_alvo:=tomate_maduro
 ```
 
 ```bash
@@ -136,7 +139,7 @@ Esperado: `Action clients: 1`, com `/cliente_varredura`; e `Goal was rejected.` 
 
 ```bash
 # ── Terminal A · Ctrl+C no launch, e então só o servidor, SEM a percepção (ocupa o terminal) ──
-ros2 run aula07_acoes servidor_varredura
+ros2 run ex04_acoes servidor_varredura
 ```
 
 ```bash
@@ -154,9 +157,9 @@ Esperado, depois de uns três segundos: `resumo: 'abortada: percepcao muda ha ma
 
 **O que muda no pacote de interfaces.** O arquivo entra na lista do `rosidl_generate_interfaces`, e o `action_msgs` entra em três linhas: `find_package(action_msgs REQUIRED)` e `DEPENDENCIES ... action_msgs` no `CMakeLists.txt`, e `<depend>action_msgs</depend>` no `package.xml`. Nada de pacote novo: o pacote de interfaces do projeto **cresce**.
 
-**`aula07_acoes/cliente_varredura.py` — o cliente, em quatro momentos.** Localize no arquivo: `ActionClient(self, VarrerCena, 'varrer_cena')` e o `wait_for_server` (ele espera dez segundos e desiste com uma mensagem útil); `send_goal_async(objetivo, feedback_callback=self.ao_feedback)` — enviar não bloqueia, e o feedback chega numa função sua; em `ao_responder`, o `gh.accepted` (**rejeitado** é diferente de **falhou**) e o `get_result_async()`; em `ao_terminar`, o resultado; e em `cancelar`, o `cancel_goal_async()`. No `main`, repare no `SignalHandlerOptions.NO`: por padrão o `rclpy` desliga tudo ao receber `Ctrl+C`, e um cliente desligado não consegue acompanhar o cancelamento — por isso este cliente trata o `Ctrl+C` por conta própria.
+**`ex04_acoes/cliente_varredura.py` — o cliente, em quatro momentos.** Localize no arquivo: `ActionClient(self, VarrerCena, 'varrer_cena')` e o `wait_for_server` (ele espera dez segundos e desiste com uma mensagem útil); `send_goal_async(objetivo, feedback_callback=self.ao_feedback)` — enviar não bloqueia, e o feedback chega numa função sua; em `ao_responder`, o `gh.accepted` (**rejeitado** é diferente de **falhou**) e o `get_result_async()`; em `ao_terminar`, o resultado; e em `cancelar`, o `cancel_goal_async()`. No `main`, repare no `SignalHandlerOptions.NO`: por padrão o `rclpy` desliga tudo ao receber `Ctrl+C`, e um cliente desligado não consegue acompanhar o cancelamento — por isso este cliente trata o `Ctrl+C` por conta própria.
 
-**`aula07_acoes/servidor_varredura.py` — só o mapa, por enquanto.** O servidor tem três funções, uma para cada decisão: aceitar ou rejeitar o objetivo, aceitar ou recusar o cancelamento, e executar. É o assunto da próxima aula; abra o arquivo, ache as três, e leia os comentários.
+**`ex04_acoes/servidor_varredura.py` — só o mapa, por enquanto.** O servidor tem três funções, uma para cada decisão: aceitar ou rejeitar o objetivo, aceitar ou recusar o cancelamento, e executar. É o assunto da próxima aula; abra o arquivo, ache as três, e leia os comentários.
 
 **Por dentro: dois tópicos e três serviços.**
 
@@ -194,7 +197,7 @@ Responda sem olhar; depois abra a resposta.
 
 | Sintoma | Causa provável | Cura |
 |---|---|---|
-| `Package 'aula07_acoes' not found ... searching: [...]` | este terminal fez o `source` antes do build | `source "$PB_WS/install/setup.bash"` neste terminal |
+| `Package 'ex04_acoes' not found ... searching: [...]` | este terminal fez o `source` antes do build | `source "$PB_WS/install/setup.bash"` neste terminal |
 | `Check that the following packages have been built: - pb_interfaces` | os nós foram compilados antes das interfaces | interfaces primeiro, `source`, depois os nós |
 | `The passed action type is invalid` | terminal sem o `source` do workspace | `source "$PB_WS/install/setup.bash"` |
 | `Waiting for an action server to become available...`, e nada | o servidor não está no ar | confira o Terminal A; `ros2 action list` |
@@ -203,5 +206,5 @@ Responda sem olhar; depois abra a resposta.
 | `Failed to populate message fields` | nome de campo errado no objetivo | `ros2 interface show pb_interfaces/action/VarrerCena` |
 | `status: ABORTED`, `percepcao muda` | o servidor está sem `/vision/deteccoes` | suba pelo `varredura.launch.py`, que traz o detector |
 | o `Ctrl+C` no `ros2 action send_goal` não cancelou | corrida da ferramenta no Humble (acontece de vez em quando) | a tarefa segue até o prazo; para cancelar, use o cliente do exemplo |
-| o cliente mostra um `Traceback` no `Ctrl+C` | exemplo antigo no seu workspace | baixe o material de novo e copie `aula07_acoes` outra vez |
+| o cliente mostra um `Traceback` no `Ctrl+C` | exemplo antigo no seu workspace | baixe o material de novo e copie `ex04_acoes` outra vez |
 | `/vision/contagem` ou as detecções com taxa baixa | o perfil do Fast DDS não está no terminal do launch | [página da Aula 4](../aulas/etapa03-aula04/index.md#pegar-o-material) |

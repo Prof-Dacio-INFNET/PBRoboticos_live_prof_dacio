@@ -1,12 +1,15 @@
 # Aula 7 — A Aula 6, com a turma: o servidor da ação, revisado; e a régua antes do detector
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Segunda, 30/11/2026 · Zoom · 1h30 · Etapa 5 · turma live**
 
 [:material-file-pdf-box: Slides da Aula 7 (PDF)](apresentacao-aula07.pdf){ .md-button .md-button--primary }
 [:material-book-open-variant: Página da Aula 6](../etapa04-aula06/index.md){ .md-button }
 [:material-clipboard-check: Tarefa: o servidor da sua ação](../../tutoriais/tarefa-aula06-servidor-acao.md){ .md-button }
 [:material-file-document-check: TP2 — enunciado, checklist e gates](../../recursos/tp2.md){ .md-button }
-[:material-code-tags: Exemplo `aula09-metrica`](../../exemplos/aula09-metrica/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex05-banco-de-provas`](../../exemplos/ex05-banco-de-provas/index.md){ .md-button }
 
 ## Como esta página funciona
 
@@ -22,7 +25,7 @@ Sobre os blocos de comando: cada bloco diz, na primeira linha, **em qual termina
 
 | Peça | De onde vem | Onde entra hoje |
 |---|---|---|
-| O servidor e o cliente do exemplo `aula07-acoes` | Aulas 5 e 6 | os três casos, ao vivo |
+| O servidor e o cliente do exemplo `ex04-acoes` | Aulas 5 e 6 | os três casos, ao vivo |
 | O pacote de interfaces do projeto, com a sua ação | tarefas das Aulas 4 e 5 | é de onde o **seu** servidor importa |
 | A segmentação por cor, e a oclusão | Aula 3 | hoje se mede onde ela falha |
 | A mensagem de detecção (`Deteccao`, `Deteccoes`) | Aulas 4 e 5 | é o que o detector treinado vai publicar |
@@ -102,8 +105,8 @@ export PB_WS="$PB_DIR/ros2_ws"
 
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git /tmp/PBRoboticos_live_prof_dacio
-[ -d "$PB_DIR/aula09-metrica" ] || cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula09-metrica "$PB_DIR/"
-cd "$PB_DIR/aula09-metrica"
+[ -d "$PB_DIR/ex05-banco-de-provas" ] || cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex05-banco-de-provas "$PB_DIR/"
+cd "$PB_DIR/ex05-banco-de-provas"
 python3 gerar_video.py
 python3 avaliar.py
 ```
@@ -112,11 +115,13 @@ python3 avaliar.py
 
 | detector | taxa de alvo mantido | falso positivo |
 |---|---|---|
-| `hsv_ingenuo` | 65,7% (138 de 210) | 43,3% (13 de 30) |
-| `hsv_com_area` | 94,3% | 6,7% |
+| `hsv_ingenuo` | 66,2% (139 de 210) | 43,3% (13 de 30) |
+| `hsv_com_area` | 94,8% | 6,7% |
 | `hsv_adaptativo` | 100,0% | 10,0% |
 
-A linha `custo` (milissegundos por quadro) **muda** a cada rodada e de máquina para máquina: ela é assunto da próxima aula. (A pasta do exemplo se chama `aula09-metrica` porque segue a numeração da turma presencial.)
+Estes são os números no **Ubuntu 22.04 com o OpenCV do apt** (4.5.4), que é o ambiente da disciplina. Com outra versão do OpenCV eles podem mudar em alguns décimos, porque o vídeo é comprimido; **na mesma máquina**, rodando de novo, saem idênticos.
+
+A linha `custo` (milissegundos por quadro) **muda** a cada rodada e de máquina para máquina: ela é assunto da próxima aula.
 
 A cena tem quatro trechos, e cada um foi construído para quebrar uma coisa diferente:
 
@@ -129,13 +134,13 @@ A cena tem quatro trechos, e cada um foi construído para quebrar uma coisa dife
 
 ### Ler o resultado: a média esconde onde falhou
 
-O `hsv_ingenuo` marca 65,7%, o que soa como "funciona quase sempre". O detalhe por trecho conta outra história:
+O `hsv_ingenuo` marca 66,2%, o que soa como "funciona quase sempre". O detalhe por trecho conta outra história:
 
 ```text
     normal               100.0% mantido
     oclusao              alvo ausente; 13 falso(s) positivo(s) em 30
     distrator vermelho     0.0% mantido
-    luz caindo            86.7% mantido
+    luz caindo            87.8% mantido
 ```
 
 Ele não erra um pouco em todo lugar: **funciona perfeitamente até entrar uma mancha vermelha maior, e então erra sempre**. A média é um resumo; o que você precisa saber é o modo de falha.
@@ -150,7 +155,7 @@ Na próxima aula o detector treinado entra **nesta** régua: o mesmo vídeo, a m
 
 **O que fazer.** O servidor e o cliente da ação do seu projeto — respondendo, e cancelando.
 
-**O que usar.** O servidor e o cliente do exemplo `aula07-acoes`, copiados para o **seu** pacote pelo bloco do passo 1.
+**O que usar.** O servidor e o cliente do exemplo `ex04-acoes`, copiados para o **seu** pacote pelo bloco do passo 1.
 
 **Como adequar ao seu projeto.** Os campos da **sua** ação; o que o seu servidor rejeita; e o que faz a sua tarefa abortar.
 
@@ -167,8 +172,8 @@ Antes dela vêm o [pacote de interfaces](../../tutoriais/tarefa-aula04-interface
 | qualquer sintoma dos três casos | a tabela [Socorro rápido da Aula 6](../etapa04-aula06/index.md#socorro-rapido) |
 | apertei `Ctrl+C` no cliente, e nada aconteceu | no Windows Terminal, com texto **selecionado**, `Ctrl+C` copia em vez de interromper: clique no terminal, `Esc`, e `Ctrl+C` de novo |
 | `ModuleNotFoundError: No module named 'cv2'` no banco de provas | `sudo apt install -y python3-opencv` (o OpenCV vem do apt, e não do pip) |
-| `cd: .../aula09-metrica: No such file or directory` | a cópia não foi feita: confira `PB_DIR` e repita o bloco do banco de provas |
-| os números do `avaliar.py` são outros | as duas porcentagens não mudam; se mudaram, o `cena.avi` não é o gerado: apague-o e rode o `gerar_video.py` de novo |
+| `cd: .../ex05-banco-de-provas: No such file or directory` | a cópia não foi feita: confira `PB_DIR` e repita o bloco do banco de provas |
+| os números do `avaliar.py` diferem dos da página em alguns décimos | é a versão do OpenCV (a página usa a do apt do Ubuntu 22.04). O que importa: na **sua** máquina, eles não mudam de uma rodada para a outra |
 
 Travou, e nada aqui bate? **Infnet.Online**, com três coisas: o comando exato, a saída completa e o passo em que você está.
 

@@ -10,6 +10,9 @@ vira_no_tp: "TP2 — a ação central do projeto, com servidor e cliente"
 
 # Tarefa da Aula 6 — o servidor da sua ação: responde, e cancela
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Publicada em 23/11/2026 · prazo domingo 06/12, 23h59 · push na `dev`**
 
 !!! danger "Primeiro as duas partes da semana passada"
@@ -23,7 +26,7 @@ Na Aula 5 você usou uma ação pronta (`VarrerCena`) e definiu a do seu projeto
 
 **O que fazer.** O servidor e o cliente da ação do seu projeto: o servidor aceita um pedido, dá feedback, conclui, rejeita um pedido absurdo, aborta quando a tarefa fica impossível — e **cancela** quando o cliente pede.
 
-**O que usar.** O `servidor_varredura.py` e o `cliente_varredura.py` do exemplo `aula07-acoes`, copiados para o **seu** pacote pelo bloco do passo 1; e o seu pacote de interfaces, com a sua ação.
+**O que usar.** O `servidor_varredura.py` e o `cliente_varredura.py` do exemplo `ex04-acoes`, copiados para o **seu** pacote pelo bloco do passo 1; e o seu pacote de interfaces, com a sua ação.
 
 **Como adequar ao seu projeto.** Três coisas: os **campos** da sua ação (passo 3); o que o seu servidor **rejeita**; e o que faz a sua tarefa **abortar**.
 
@@ -54,11 +57,11 @@ source /opt/ros/humble/setup.bash
 cd "$PB_DIR" && git checkout dev
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git /tmp/PBRoboticos_live_prof_dacio
-E=/tmp/PBRoboticos_live_prof_dacio/exemplos/aula07-acoes/aula07_acoes/aula07_acoes
+E=/tmp/PBRoboticos_live_prof_dacio/exemplos/ex04-acoes/ex04_acoes/ex04_acoes
 ls "$PB_WS/src/$PB_IFACE/action/$PB_ACAO.action" "$PB_WS/src/$PB_PKG/setup.py"
 cd "$PB_WS/src/$PB_PKG"
 [ -e "$PB_PKG/servidor_acao.py" ] || sed "s/pb_interfaces/$PB_IFACE/g; s/VarrerCena/$PB_ACAO/g; s/varrer_cena/$PB_ACAO_NOME/g; s/servidor_varredura/servidor_acao/g; s/ServidorVarredura/ServidorAcao/g" "$E/servidor_varredura.py" > "$PB_PKG/servidor_acao.py"
-[ -e "$PB_PKG/cliente_acao.py" ] || sed "s/pb_interfaces/$PB_IFACE/g; s/VarrerCena/$PB_ACAO/g; s/varrer_cena/$PB_ACAO_NOME/g; s/cliente_varredura/cliente_acao/g; s/ClienteVarredura/ClienteAcao/g; s/aula07_acoes/$PB_PKG/g" "$E/cliente_varredura.py" > "$PB_PKG/cliente_acao.py"
+[ -e "$PB_PKG/cliente_acao.py" ] || sed "s/pb_interfaces/$PB_IFACE/g; s/VarrerCena/$PB_ACAO/g; s/varrer_cena/$PB_ACAO_NOME/g; s/cliente_varredura/cliente_acao/g; s/ClienteVarredura/ClienteAcao/g; s/ex04_acoes/$PB_PKG/g" "$E/cliente_varredura.py" > "$PB_PKG/cliente_acao.py"
 grep -q "servidor_acao = " setup.py || sed -i "s|'console_scripts': \[|'console_scripts': [\n        'servidor_acao = $PB_PKG.servidor_acao:main',\n        'cliente_acao = $PB_PKG.cliente_acao:main',|" setup.py
 grep -q "<depend>$PB_IFACE</depend>" package.xml || sed -i "s|  <export>|  <depend>$PB_IFACE</depend>\n  <export>|" package.xml
 grep -n "servidor_acao\|cliente_acao" setup.py
@@ -222,7 +225,7 @@ O servidor só olha o pedido de cancelamento **uma vez por volta**, e publica um
 ```bash
 # ── Terminal B · muda o período do exemplo para 1,0 s ──
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está no passo 1}"
-F="$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
+F="$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
 sed -i 's/^PERIODO_S = [0-9.]* /PERIODO_S = 1.0 /' "$F"
 grep -n "^PERIODO_S" "$F"
 ```
@@ -230,12 +233,12 @@ grep -n "^PERIODO_S" "$F"
 ```bash
 # ── Terminal A · o launch do exemplo (ocupa o terminal) ──
 : "${PB_WS:?defina as variáveis — o bloco do Terminal A está no passo 2}"
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 ```bash
 # ── Terminal B · o cliente do exemplo; Ctrl+C depois de uns dez segundos ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
 ```
 
 ```bash
@@ -252,8 +255,8 @@ No fim, devolva o arquivo original:
 ```bash
 # ── Terminal B · o servidor do exemplo de volta ───────
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está no passo 1}"
-cp /tmp/PBRoboticos_live_prof_dacio/exemplos/aula07-acoes/aula07_acoes/aula07_acoes/servidor_varredura.py "$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
-grep -n "^PERIODO_S" "$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
+cp /tmp/PBRoboticos_live_prof_dacio/exemplos/ex04-acoes/ex04_acoes/ex04_acoes/servidor_varredura.py "$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
+grep -n "^PERIODO_S" "$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
 ```
 
 ## O que esta tarefa adianta

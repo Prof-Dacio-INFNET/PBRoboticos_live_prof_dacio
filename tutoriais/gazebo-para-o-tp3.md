@@ -10,7 +10,7 @@ Então ele começa pela pergunta que a maioria dos tutoriais não faz.
 
 O seu sistema não depende do Gazebo. Ele depende de três coisas: um tópico
 `/scan`, um tópico `/odom`, e uma árvore de TF que ligue os dois ao robô. O
-[mundo mínimo da Aula 11](../exemplos/aula11-mundo/index.md) produz as três sem
+[mundo mínimo da Aula 11](../exemplos/ex08-mundo/index.md) produz as três sem
 física, sem render e sem janela.
 
 O que o Gazebo acrescenta, de verdade:
@@ -153,7 +153,7 @@ igual** — os nomes dos tópicos, os frames, o SLAM, o Nav2, os seus nós.
 
 ```python
 # antes
-Node(package='aula11_mundo', executable='mundo', name='mundo', parameters=[params]),
+Node(package='ex08_mundo', executable='mundo', name='mundo', parameters=[params]),
 
 # depois
 ExecuteProcess(cmd=['ign', 'gazebo', '-r', mundo_sdf], output='screen'),
@@ -243,5 +243,5 @@ Não é derrota, e não custa nota. Escreva no relatório o que tentou, em que p
 parou e com qual hardware — isso é uma seção de limitações honesta, que o
 material pede em todos os TPs.
 
-E volte para o [mundo mínimo](../exemplos/aula11-mundo/index.md): ele fecha
+E volte para o [mundo mínimo](../exemplos/ex08-mundo/index.md): ele fecha
 G3.0, G3.1 e G3.2, e alimenta o SLAM do G3.3 com `/scan` de verdade.

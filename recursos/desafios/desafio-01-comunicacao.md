@@ -1,6 +1,6 @@
 # Desafio semanal 1 — Comunicação em ROS 2 (opcional, treino p/ o TP1)
 
-Partindo do exemplo `aula02-comunicacao`:
+Partindo do exemplo `ex01-comunicacao`:
 
 1. Crie um **segundo publisher** que publique em `/camera/status` a uma frequência diferente (ex.: 0,5 s) — observe os dois fluxos chegando no assinante.
 2. Faça o `assinante` **só logar** mensagens que contenham a palavra "objeto(s)" com número > 0 (filtro simples).

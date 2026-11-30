@@ -1,12 +1,15 @@
 # Aula 6 — O servidor da ação, por dentro; e o TP2, lido
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Segunda, 23/11/2026 · Zoom · 1h30 · Etapa 4 · turma live**
 
 [:material-file-pdf-box: Slides da Aula 6 (PDF)](apresentacao-aula06.pdf){ .md-button .md-button--primary }
 [:material-book-open-variant: Guia de estudo da Aula 6](../../tutoriais/estudo-aula06-servidor-acao.md){ .md-button }
 [:material-clipboard-check: Tarefa: o servidor da sua ação](../../tutoriais/tarefa-aula06-servidor-acao.md){ .md-button }
 [:material-file-document-check: TP2 — enunciado, checklist e gates](../../recursos/tp2.md){ .md-button }
-[:material-code-tags: Exemplo `aula07-acoes`](../../exemplos/aula07-acoes/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex04-acoes`](../../exemplos/ex04-acoes/index.md){ .md-button }
 
 ## Como esta página funciona
 
@@ -61,7 +64,7 @@ Os gates e as datas são **referência para consulta** — estão na página [TP
 
 ## Pegar o material
 
-Os blocos desta página usam os três pacotes do exemplo (`pb_interfaces`, `aula06_percepcao` e `aula07_acoes`) **já compilados no seu workspace** — é a seção 2 do [guia de estudo da Aula 5](../../tutoriais/estudo-aula05-acoes.md#2-reproduza-o-exemplo-passo-a-passo-45-min). O bloco abaixo só atualiza a cópia do material.
+Os blocos desta página usam os três pacotes do exemplo (`pb_interfaces`, `ex03_percepcao` e `ex04_acoes`) **já compilados no seu workspace** — é a seção 2 do [guia de estudo da Aula 5](../../tutoriais/estudo-aula05-acoes.md#2-reproduza-o-exemplo-passo-a-passo-45-min). O bloco abaixo só atualiza a cópia do material.
 
 ```bash
 # ── Terminal B · uma vez por terminal ─────────────────
@@ -74,11 +77,11 @@ source "$PB_WS/install/setup.bash"
 # o material da disciplina (pode repetir sempre: a linha do rm evita o erro de pasta já existente)
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git /tmp/PBRoboticos_live_prof_dacio
-ls /tmp/PBRoboticos_live_prof_dacio/exemplos/aula07-acoes/aula07_acoes/aula07_acoes
-ros2 pkg executables aula07_acoes
+ls /tmp/PBRoboticos_live_prof_dacio/exemplos/ex04-acoes/ex04_acoes/ex04_acoes
+ros2 pkg executables ex04_acoes
 ```
 
-**Tem de aparecer:** `__init__.py`, `cliente_varredura.py` e `servidor_varredura.py`; e os dois executáveis, `aula07_acoes cliente_varredura` e `aula07_acoes servidor_varredura`. Se o último comando disser `Package 'aula07_acoes' not found`, o exemplo ainda não está compilado no seu workspace: faça antes a seção 2 do guia de estudo da Aula 5.
+**Tem de aparecer:** `__init__.py`, `cliente_varredura.py` e `servidor_varredura.py`; e os dois executáveis, `ex04_acoes cliente_varredura` e `ex04_acoes servidor_varredura`. Se o último comando disser `Package 'ex04_acoes' not found`, o exemplo ainda não está compilado no seu workspace: faça antes a seção 2 do guia de estudo da Aula 5.
 
 ## Bloco 1 — O servidor, por dentro
 
@@ -87,7 +90,7 @@ ros2 pkg executables aula07_acoes
 Um serviço tem **uma** função: chegou a pergunta, devolve a resposta. Um servidor de ação tem **três**, uma para cada decisão:
 
 ```python
-# aula07_acoes/servidor_varredura.py
+# ex04_acoes/servidor_varredura.py
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from pb_interfaces.action import VarrerCena
 ...
@@ -108,7 +111,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 **Tem de aparecer:** `[detector]: detector no ar - classe='tomate_maduro' ...` e `[servidor_varredura]: servidor da action 'varrer_cena' no ar - teste com: ...`. Deixe rodando.
@@ -167,7 +170,7 @@ Depois do verbo vem o `return` com o resultado: ele volta **nos três casos**, c
 
 ```bash
 # ── Terminal B · com o Terminal A no ar ───────────────
-pkill -f "aula06_percepcao/detector"
+pkill -f "ex03_percepcao/detector"
 ros2 action send_goal /varrer_cena pb_interfaces/action/VarrerCena "{duracao_s: 20.0, classe_alvo: 'tomate_maduro', minimo_para_parar: 0}"
 ```
 
@@ -182,7 +185,7 @@ O defeito mais caro de uma ação cabe em duas linhas. O bloco tira as duas do s
 ```bash
 # ── Terminal B · herda as variáveis de "Pegar o material" ──
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está em Pegar o material}"
-F="$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
+F="$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
 sed -i 's/            callback_group=ReentrantCallbackGroup())/            )   # EXPERIMENTO: sem ReentrantCallbackGroup/' "$F"
 sed -i 's/        rclpy.spin(no, executor=executor)/        rclpy.spin(no)   # EXPERIMENTO: sem MultiThreadedExecutor/' "$F"
 grep -n "EXPERIMENTO" "$F"
@@ -192,14 +195,14 @@ grep -n "EXPERIMENTO" "$F"
 
 ```bash
 # ── Terminal A · Ctrl+C no launch, espere o prompt, e então (ocupa o terminal) ──
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 Não é preciso compilar de novo: com `--symlink-install`, o que roda é o arquivo da pasta `src/`.
 
 ```bash
 # ── Terminal B · o cliente ocupa o terminal; Ctrl+C UM segundo depois de "objetivo aceito" ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
 ```
 
 **Tem de aparecer:** `objetivo aceito - acompanhando (Ctrl+C cancela)`, depois do seu `Ctrl+C` a linha `pedindo cancelamento...` e, aos três segundos:
@@ -240,20 +243,20 @@ A primeira diz que as funções deste nó **podem** rodar em paralelo. A segunda
 ```bash
 # ── Terminal B · herda as variáveis de "Pegar o material" ──
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está em Pegar o material}"
-cp /tmp/PBRoboticos_live_prof_dacio/exemplos/aula07-acoes/aula07_acoes/aula07_acoes/servidor_varredura.py "$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
-grep -c "EXPERIMENTO" "$PB_WS/src/aula07_acoes/aula07_acoes/servidor_varredura.py"
+cp /tmp/PBRoboticos_live_prof_dacio/exemplos/ex04-acoes/ex04_acoes/ex04_acoes/servidor_varredura.py "$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
+grep -c "EXPERIMENTO" "$PB_WS/src/ex04_acoes/ex04_acoes/servidor_varredura.py"
 ```
 
 **Tem de aparecer:** `0`.
 
 ```bash
 # ── Terminal A · Ctrl+C no launch, espere o prompt, e então (ocupa o terminal) ──
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 ```bash
 # ── Terminal B · o mesmo cliente; Ctrl+C uns três segundos depois de "objetivo aceito" ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
 ```
 
 **Tem de aparecer:** `pedindo cancelamento...` e `RESULTADO: total_visto=2  confianca_media=0.98  quadros=54  |  cancelada em 3.6s` (os números mudam com o instante do `Ctrl+C`). No Terminal A, as duas linhas que faltavam: `cancelamento pedido - aceitando` e `varredura CANCELADA em 3.6s`.
@@ -263,7 +266,7 @@ O mesmo cliente, o mesmo `Ctrl+C` — e agora o servidor ouve, aceita e para. A 
 ### O cliente, em quatro momentos
 
 ```python
-# aula07_acoes/cliente_varredura.py
+# ex04_acoes/cliente_varredura.py
         self.cliente = ActionClient(self, VarrerCena, 'varrer_cena')
         ...
         fut = self.cliente.send_goal_async(objetivo, feedback_callback=self.ao_feedback)   # 1
@@ -327,7 +330,7 @@ Quem está em dia com as tarefas chega à entrega com metade do TP2 pronta. Quem
 
 **O que fazer.** O servidor e o cliente da ação do seu projeto — respondendo, e cancelando.
 
-**O que usar.** O servidor e o cliente do exemplo `aula07-acoes`, copiados para o **seu** pacote pelo bloco do passo 1; e o seu pacote de interfaces, com a sua ação.
+**O que usar.** O servidor e o cliente do exemplo `ex04-acoes`, copiados para o **seu** pacote pelo bloco do passo 1; e o seu pacote de interfaces, com a sua ação.
 
 **Como adequar ao seu projeto.** Os campos da **sua** ação; o que o seu servidor rejeita; e o que faz a sua tarefa abortar.
 
@@ -343,7 +346,7 @@ O servidor do exemplo dorme 0,2 s por volta. Mude a constante `PERIODO_S` para `
 
 | Sintoma | O que fazer |
 |---|---|
-| `Package 'aula07_acoes' not found` | o exemplo não está compilado neste workspace, ou faltou o `source "$PB_WS/install/setup.bash"` **neste** terminal |
+| `Package 'ex04_acoes' not found` | o exemplo não está compilado neste workspace, ou faltou o `source "$PB_WS/install/setup.bash"` **neste** terminal |
 | o `grep -n "EXPERIMENTO"` mostra uma linha só, ou nenhuma | o arquivo já estava alterado: faça o `cp` do caso 3 e repita os dois `sed` |
 | no caso 2, o resultado veio `cancelada em ...` | o servidor antigo ainda estava rodando: `Ctrl+C` no Terminal A, e o launch de novo |
 | no caso 2, o resultado `abortada` veio antes do seu `Ctrl+C` | você esperou mais de três segundos; o defeito é o mesmo (`quadros=0`): o servidor ficou surdo até para a câmera |

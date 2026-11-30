@@ -7,8 +7,8 @@
 **Terça, 29/09/2026 · sala SJ205 · Etapa 6 (28/09–10/10)**
 
 [:material-file-pdf-box: Slides da Aula 11 (PDF)](apresentacao-aula11.pdf){ .md-button .md-button--primary }
-[:material-code-tags: Exemplo `aula11-mundo`](../../exemplos/aula11-mundo/index.md){ .md-button }
-[:material-code-tags: Exemplo `aula10-bringup`](../../exemplos/aula10-bringup/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex08-mundo`](../../exemplos/ex08-mundo/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex07-bringup`](../../exemplos/ex07-bringup/index.md){ .md-button }
 
 ## Cenas dos últimos episódios
 
@@ -61,22 +61,22 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) o mundo mínimo desta aula
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula11-mundo/aula11_mundo \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex08-mundo/ex08_mundo \
       "$PB_WS/src/"
 
 # 3) o bringup da Aula 10, se você ainda não tem
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula10-bringup/aula10_bringup \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex07-bringup/ex07_bringup \
       "$PB_WS/src/"
 
 cd "$PB_WS"
-colcon build --packages-select aula11_mundo aula10_bringup
+colcon build --packages-select ex08_mundo ex07_bringup
 source install/setup.bash
 ```
 
 Sem compilar e sem ROS 2, o mundo roda e se testa sozinho:
 
 ```bash
-cd /tmp/PBRoboticos_live_prof_dacio/exemplos/aula11-mundo
+cd /tmp/PBRoboticos_live_prof_dacio/exemplos/ex08-mundo
 python3 testar.py
 python3 simular.py --segundos 90
 ```
@@ -86,17 +86,17 @@ python3 simular.py --segundos 90
 Este é o bloco que faltou na semana passada, e o **G3.0 vence amanhã**.
 
 ```bash
-ros2 launch aula10_bringup bringup.launch.py
+ros2 launch ex07_bringup bringup.launch.py
 ```
 
-O [`aula10-bringup`](../../exemplos/aula10-bringup/index.md) demonstra os três mecanismos que o seu `bringup.launch.py` vai precisar: **compor** com `IncludeLaunchDescription`, **parametrizar** com um YAML que vem de fora, e **condicionar** com `IfCondition`.
+O [`ex07-bringup`](../../exemplos/ex07-bringup/index.md) demonstra os três mecanismos que o seu `bringup.launch.py` vai precisar: **compor** com `IncludeLaunchDescription`, **parametrizar** com um YAML que vem de fora, e **condicionar** com `IfCondition`.
 
 ### Um launch que sobe sem erro não é um launch que funciona
 
 Subir é o que o launch faz. Funcionar é outra afirmação, e ela precisa de prova:
 
 ```bash
-ros2 launch aula10_bringup bringup.launch.py --show-args   # o que dá para configurar
+ros2 launch ex07_bringup bringup.launch.py --show-args   # o que dá para configurar
 ros2 node list                                             # quem realmente subiu
 ros2 param dump /percepcao/detector                        # com que valores
 ```
@@ -106,8 +106,8 @@ A terceira é a que quase ninguém faz, e é a que pega o erro abaixo.
 ### O YAML que ninguém lê
 
 ```bash
-ros2 launch aula10_bringup bringup.launch.py \
-  params:=$(ros2 pkg prefix aula10_bringup)/share/aula10_bringup/config/sistema-armadilha.yaml
+ros2 launch ex07_bringup bringup.launch.py \
+  params:=$(ros2 pkg prefix ex07_bringup)/share/ex07_bringup/config/sistema-armadilha.yaml
 ros2 param get /percepcao/detector taxa_hz     # 2.0 — o padrão do código, não o 9.0 do arquivo
 ```
 
@@ -134,12 +134,12 @@ O TP3 pede um cenário de simulação. A pergunta que importa é: **do que o seu
 Não do Gazebo. Ele depende de um tópico `/scan`, de um tópico `/odom`, e de uma árvore de TF que ligue os dois ao robô. Qualquer coisa que produza esses três serve — e é por isso que este exemplo existe.
 
 ```bash
-ros2 launch aula11_mundo mundo.launch.py
+ros2 launch ex08_mundo mundo.launch.py
 ros2 topic hz /scan
 ros2 topic echo /odom --once
 ```
 
-O [`aula11-mundo`](../../exemplos/aula11-mundo/index.md) tem 12 × 8 metros, duas salas ligadas por uma porta e três obstáculos — o "cenário não trivial" que o TP3 pede. O laser é ray-casting sobre uma grade de ocupação, em numpy. **Sem física, sem render e sem janela.**
+O [`ex08-mundo`](../../exemplos/ex08-mundo/index.md) tem 12 × 8 metros, duas salas ligadas por uma porta e três obstáculos — o "cenário não trivial" que o TP3 pede. O laser é ray-casting sobre uma grade de ocupação, em numpy. **Sem física, sem render e sem janela.**
 
 !!! tip "Isso não é desistir do Gazebo — é chegar nele com o esqueleto pronto"
     Trocar o nó `mundo` por um Gazebo publicando nos mesmos tópicos deixa **todo o resto valendo**: o launch, os frames, o SLAM, o Nav2.
@@ -168,14 +168,14 @@ map ──────────► odom ──────────► bas
 Suba o mundo e olhe o número crescer:
 
 ```bash
-ros2 launch aula11_mundo mundo.launch.py
+ros2 launch ex08_mundo mundo.launch.py
 ros2 topic echo /deriva      # noutro terminal
 ```
 
 `/deriva` é a distância entre onde o robô **está** e onde a odometria **acha** que ele está. Ela cresce. Agora desligue o viés e compare:
 
 ```bash
-ros2 launch aula11_mundo mundo.launch.py deriva:=0.0
+ros2 launch ex08_mundo mundo.launch.py deriva:=0.0
 ```
 
 Offline, a mesma coisa sai em figura — linha cinza é a verdade, vermelha é a odometria:
@@ -196,14 +196,14 @@ Daí a conclusão que a aula quer: **nenhum filtro sobre `/odom` resolve.** O co
 O SLAM faz exatamente isso: compara o `/scan` de agora com o mapa que vem construindo, calcula quanto a odometria já errou, e publica essa correção como `map → odom`. Enquanto essa aresta for identidade, como hoje, o robô acredita na própria odometria — e no RViz2 você vê o laser deslizar para fora das paredes.
 
 ```bash
-ros2 launch aula11_mundo mundo.launch.py rviz:=true
+ros2 launch ex08_mundo mundo.launch.py rviz:=true
 ```
 
 !!! tip "RViz2 aberto e nada desenhado não é defeito do sistema"
     É ausência de displays. O `rviz2` sem `-d` abre com o Grid e mais nada — quadro fixo `map`, status `Ok`, tela vazia. O launch já passa a configuração pronta; se você abrir o RViz2 na mão, passe também:
 
     ```bash
-    rviz2 -d $(ros2 pkg prefix aula11_mundo)/share/aula11_mundo/rviz/mundo.rviz
+    rviz2 -d $(ros2 pkg prefix ex08_mundo)/share/ex08_mundo/rviz/mundo.rviz
     ```
 
     O que você vai ver: as paredes paradas (o tópico `/mundo_real`, que é a verdade e o robô não tem), e o laser — desenhado pela odometria — escorregando para fora delas conforme a deriva cresce.
@@ -238,10 +238,10 @@ Ao terminar, três coisas têm de ser verdade ao mesmo tempo, com um único `ros
 
 | Para | Use |
 |---|---|
-| a estrutura do launch | [`aula10-bringup`](../../exemplos/aula10-bringup/index.md) — compor, parametrizar, condicionar |
-| o produtor de dados | [`aula11-mundo`](../../exemplos/aula11-mundo/index.md) — `/scan`, `/odom` e as arestas de TF |
-| conferir o YAML | `conferir-params.py`, do `aula10-bringup` |
-| conferir o mundo | `testar.py`, do `aula11-mundo` |
+| a estrutura do launch | [`ex07-bringup`](../../exemplos/ex07-bringup/index.md) — compor, parametrizar, condicionar |
+| o produtor de dados | [`ex08-mundo`](../../exemplos/ex08-mundo/index.md) — `/scan`, `/odom` e as arestas de TF |
+| conferir o YAML | `conferir-params.py`, do `ex07-bringup` |
+| conferir o mundo | `testar.py`, do `ex08-mundo` |
 | se for de Gazebo | [Gazebo para o TP3](../../tutoriais/gazebo-para-o-tp3.md) — leia a seção 1 antes de instalar |
 
 ### Como adequar ao seu projeto
@@ -284,7 +284,7 @@ Depois meça quanto o seu robô pode andar até estourar esse orçamento:
 
 ```bash
 # ── herda as variáveis do bloco de download ──
-cd "$PB_DIR/aula11-mundo" 2>/dev/null || cd /tmp/PBRoboticos_live_prof_dacio/exemplos/aula11-mundo
+cd "$PB_DIR/ex08-mundo" 2>/dev/null || cd /tmp/PBRoboticos_live_prof_dacio/exemplos/ex08-mundo
 
 for d in 0.5 1 2 3 5; do
   echo "--- deriva $d% ---"

@@ -5,19 +5,21 @@ Pacotes ROS 2 prontos para rodar, usados em aula e pensados para serem **copiado
 !!! info "Licença MIT — pode copiar"
     Tudo em `exemplos/` está sob **MIT** (ver `exemplos/LICENSE`), separado do restante do material, que é CC BY-NC-ND. Você pode copiar para o seu repositório, modificar à vontade e entregar como seu, mantendo apenas o aviso de copyright. Adaptar o exemplo **não** é considerado cópia indevida — é o uso pretendido. O que se avalia é o que você fez a partir dele.
 
-## Exemplos por aula
+## Exemplos, na ordem desta turma
 
-| Pacote | Aula | O que demonstra | Vira o quê |
-|---|---|---|---|
-| [`aula02-comunicacao`](aula02-comunicacao/index.md) | Aula 2 | publisher, subscriber e serviço `/contagem`, com launch | estrutura de pacote do TP1 |
-| [`aula03-visao`](aula03-visao/index.md) | Aula 3 | `câmera → segmentação HSV → contagem → serviço`, tudo parametrizado | itens 3 e 4 do TP1 |
-| [`aula06-interfaces`](aula06-interfaces/index.md) | Aula 6 | pacote de interfaces próprias (`.msg`/`.srv`) e um nó publicando nelas | vocabulário próprio do TP2 |
-| [`aula07-demo-visual`](aula07-demo-visual/index.md) | Aula 7 | webcam real: setas de movimento e marcadores impressos disparando serviços | a ponte percepção → ação |
-| [`aula07-acoes`](aula07-acoes/index.md) | Aula 7 | action com feedback, sucesso antecipado e cancelamento real | gates G2.2 e G2.3 do TP2 |
-| [`aula09-urdf`](aula09-urdf/index.md) | Aula 9 | URDF mínimo com câmera, TF e RViz2 | gate G2.5 do TP2 |
-| [`aula09-metrica`](aula09-metrica/index.md) | Aula 9 | banco de provas de detectores: vídeo rotulado, três detectores, uma régua | gate G2.4 do TP2 |
-| [`aula10-bringup`](aula10-bringup/index.md) | Aula 10 | um comando sobe o sistema inteiro: launch composto, YAML que chega (e que não chega) | gate G3.0 do TP3 |
-| [`aula11-mundo`](aula11-mundo/index.md) | Aula 11 | mundo mínimo sem Gazebo: `/scan`, `/odom`, a árvore de TF e a deriva medida | gates G3.1 e G3.2 do TP3 |
+| Exemplo | Aula(s) desta turma | O que demonstra | Vira o quê | Nome até 30/11 |
+|---|---|---|---|---|
+| [`ex01-comunicacao`](ex01-comunicacao/index.md) | Aula 2 | publisher, subscriber e serviço `/contagem`, com launch | estrutura de pacote do TP1 | `aula02-comunicacao` |
+| [`ex02-visao-por-cor`](ex02-visao-por-cor/index.md) | Aula 3 | `câmera → segmentação HSV → contagem → serviço`, tudo parametrizado | itens 3 e 4 do TP1 | `aula03-visao` |
+| [`ex03-interfaces`](ex03-interfaces/index.md) | Aulas 4 e 5 | pacote de interfaces próprias (`.msg`/`.srv`/`.action`) e um nó publicando nelas | vocabulário próprio do TP2 | `aula06-interfaces` |
+| [`ex04-acoes`](ex04-acoes/index.md) | Aulas 5 e 6 | ação com feedback, sucesso antecipado, aborto e cancelamento real | a ação central do TP2 | `aula07-acoes` |
+| [`ex05-banco-de-provas`](ex05-banco-de-provas/index.md) | Aula 7 | banco de provas de detectores: vídeo rotulado, três detectores, uma régua | a métrica do rastreamento no TP2 | `aula09-metrica` |
+| [`ex06-urdf`](ex06-urdf/index.md) | adiante | URDF mínimo com câmera, TF e RViz2 | o URDF do TP2 | `aula09-urdf` |
+| [`ex07-bringup`](ex07-bringup/index.md) | adiante | um comando sobe o sistema inteiro: launch composto, YAML que chega (e que não chega) | o bringup do TP3 | `aula10-bringup` |
+| [`ex08-mundo`](ex08-mundo/index.md) | adiante | mundo mínimo sem Gazebo: `/scan`, `/odom`, a árvore de TF e a deriva medida | o mundo do TP3 | `aula11-mundo` |
+| [`extra-demo-visual`](extra-demo-visual/index.md) | extra | webcam real: setas de movimento e marcadores impressos disparando serviços | a ponte percepção → ação | `aula07-demo-visual` |
+
+Os exemplos têm uma **sequência própria desta turma** (`ex01`, `ex02`, …), na ordem em que aparecem aqui. Até 30/11 eles tinham o número da aula da turma presencial; a tabela de nomes, e o que fazer se você já tinha copiado algum, está em [Os exemplos mudaram de nome](../recursos/nomes-dos-exemplos.md).
 
 ## Exemplos por TP
 
@@ -38,7 +40,7 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) copiar o pacote para dentro do SEU projeto
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula03-visao/aula03_visao \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex02-visao-por-cor/ex02_visao \
       "$PB_WS/src/"
 
 # 3) compilar no SEU workspace
@@ -46,7 +48,7 @@ cd "$PB_WS"
 colcon build --symlink-install && source install/setup.bash
 ```
 
-Ao adaptar, **renomeie o pacote** (`aula03_visao` → `percepcao_meu_projeto`) — sempre em `src/`, nunca nas cópias de `build/` e `install/`. O nome precisa bater em quatro lugares (`package.xml`, `setup.py`, `resource/<nome>` e `setup.cfg`), e é o `setup.cfg` esquecido que produz o `libexec directory ... does not exist`. Passo a passo: [renomear um pacote ROS 2](../tutoriais/renomear-pacote-ros2.md).
+Ao adaptar, **renomeie o pacote** (`ex02_visao` → `percepcao_meu_projeto`) — sempre em `src/`, nunca nas cópias de `build/` e `install/`. O nome precisa bater em quatro lugares (`package.xml`, `setup.py`, `resource/<nome>` e `setup.cfg`), e é o `setup.cfg` esquecido que produz o `libexec directory ... does not exist`. Passo a passo: [renomear um pacote ROS 2](../tutoriais/renomear-pacote-ros2.md).
 
 ## Nenhum exemplo exige hardware
 

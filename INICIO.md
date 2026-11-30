@@ -54,6 +54,9 @@ Aulas às **segundas-feiras à noite, pelo Zoom** (1h30, gravadas) · Prof. Dác
 
 </div>
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial (`aula07_acoes` agora é `ex04_acoes`; `aula09-metrica` é `ex05-banco-de-provas`). O site inteiro já está com os nomes novos. **Se você já tinha copiado ou compilado algum exemplo**, veja [a tabela de nomes e o que fazer](recursos/nomes-dos-exemplos.md): é um bloco de comandos, e nada do que você fez se perde.
+
 ## Aula mais recente
 
 **Aula 7 — segunda, 30/11/2026 — A Aula 6, com a turma: o servidor da ação, revisado; e a régua antes do detector** <span class="pb-tag next">atual</span>

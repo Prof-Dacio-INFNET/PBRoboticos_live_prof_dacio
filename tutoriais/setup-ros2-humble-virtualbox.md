@@ -8,6 +8,9 @@ alternativa_de: "setup-ros2-humble-wsl2.md"
 
 # Ambiente alternativo: ROS 2 Humble no VirtualBox
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 O caminho padrão da disciplina é o [WSL2](setup-ros2-humble-wsl2.md). Esta página é a **rota alternativa**, para quem roda o Ubuntu dentro do **Oracle VirtualBox** — que é o arranjo das máquinas do laboratório e a saída natural para quem não pode usar o WSL2 na própria máquina.
 
 **Escolha uma rota por máquina e fique nela.** As três rotas aceitas na disciplina — WSL2, VirtualBox e Ubuntu nativo (dual boot) — entregam o mesmo ROS 2 Humble e a mesma nota. O que muda é a moldura: como a janela gráfica aparece, como a webcam chega, onde ficam os arquivos e o que acontece com a rede. É exatamente disso que esta página trata.
@@ -140,7 +143,7 @@ Esperado: `True (480, 640, 3)`. Se vier `False None`, quase sempre é uma destas
 Com a câmera funcionando, o exemplo da aula usa exatamente o mesmo comando das outras rotas:
 
 ```bash
-ros2 launch aula03_visao visao.launch.py fonte:=webcam dispositivo:=0
+ros2 launch ex02_visao visao.launch.py fonte:=webcam dispositivo:=0
 ```
 
 E, como sempre, se a câmera falhar o nó cai sozinho para a fonte sintética. **A fonte sintética é aceita no TP1** — não trave o trabalho esperando hardware.

@@ -1,12 +1,15 @@
 # Aula 5 — A mensagem do seu projeto; e a tarefa que demora, avisa e pode ser cancelada
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Segunda, 16/11/2026 · Zoom · 1h30 · Etapa 4 · turma live**
 
 [:material-file-pdf-box: Slides da Aula 5 (PDF)](apresentacao-aula05.pdf){ .md-button .md-button--primary }
 [:material-book-open-variant: Guia de estudo da Aula 5](../../tutoriais/estudo-aula05-acoes.md){ .md-button }
 [:material-clipboard-check: Tarefa: interfaces](../../tutoriais/tarefa-aula04-interfaces.md){ .md-button }
 [:material-clipboard-check: Tarefa: ações](../../tutoriais/tarefa-aula05-acoes.md){ .md-button }
-[:material-code-tags: Exemplo `aula07-acoes`](../../exemplos/aula07-acoes/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex04-acoes`](../../exemplos/ex04-acoes/index.md){ .md-button }
 
 ## Como esta página funciona
 
@@ -69,10 +72,10 @@ source /opt/ros/humble/setup.bash
 # o material da disciplina (pode repetir sempre: a linha do rm evita o erro de pasta já existente)
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git /tmp/PBRoboticos_live_prof_dacio
-ls /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces /tmp/PBRoboticos_live_prof_dacio/exemplos/aula07-acoes
+ls /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces /tmp/PBRoboticos_live_prof_dacio/exemplos/ex04-acoes
 ```
 
-**Tem de aparecer:** `README.md`, `aula06_percepcao` e `pb_interfaces` na primeira pasta; `README.md` e `aula07_acoes` na segunda. Os nomes das pastas seguem a numeração da turma presencial, de onde os exemplos vieram: `aula06-interfaces` é o exemplo desta turma para interfaces, e `aula07-acoes`, para ações.
+**Tem de aparecer:** `README.md`, `ex03_percepcao` e `pb_interfaces` na primeira pasta; `README.md` e `ex04_acoes` na segunda.
 
 ## Bloco 1 — A mensagem do seu projeto
 
@@ -101,9 +104,9 @@ ros2_ws/src/
 |   |-- action/VarrerCena.action     o assunto do bloco 2
 |   |-- CMakeLists.txt               a lista do que gerar
 |   `-- package.xml                  as três linhas do rosidl
-`-- aula06_percepcao/                ament_python: os nós, como desde a Aula 2
-    |-- aula06_percepcao/detector.py
-    |-- aula06_percepcao/monitor.py
+`-- ex03_percepcao/                ament_python: os nós, como desde a Aula 2
+    |-- ex03_percepcao/detector.py
+    |-- ex03_percepcao/monitor.py
     `-- package.xml                  <depend>pb_interfaces</depend>
 ```
 
@@ -159,23 +162,23 @@ Tipo, nome e comentário — e mensagens se compõem: um campo pode ser outra me
 # ── Terminal B · herda as variáveis de "Pegar o material" · UMA LINHA POR VEZ a partir do colcon ──
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está em Pegar o material}"
 M=/tmp/PBRoboticos_live_prof_dacio/exemplos
-cp -r "$M/aula06-interfaces/pb_interfaces" "$M/aula06-interfaces/aula06_percepcao" "$M/aula07-acoes/aula07_acoes" "$PB_WS/src/"
+cp -r "$M/ex03-interfaces/pb_interfaces" "$M/ex03-interfaces/ex03_percepcao" "$M/ex04-acoes/ex04_acoes" "$PB_WS/src/"
 cd "$PB_WS"
 colcon build --packages-select pb_interfaces
 source install/setup.bash
-colcon build --packages-select aula06_percepcao aula07_acoes --symlink-install
+colcon build --packages-select ex03_percepcao ex04_acoes --symlink-install
 source install/setup.bash
 ros2 interface list | grep pb_interfaces
 ```
 
-**Tem de aparecer:** `Finished <<< pb_interfaces [14.9s]` (de dez a quinze segundos: é o CMake escrevendo código Python e C++); `Summary: 2 packages finished`; e cinco linhas na lista — `msg/ComandoMovimento`, `msg/Deteccao`, `msg/Deteccoes`, `srv/StatusVisao` e `action/VarrerCena`. O `source` do meio é o que faz os outros pacotes enxergarem o primeiro. São três pacotes: o terceiro (`aula07_acoes`) é o servidor da ação do bloco 2.
+**Tem de aparecer:** `Finished <<< pb_interfaces [14.9s]` (de dez a quinze segundos: é o CMake escrevendo código Python e C++); `Summary: 2 packages finished`; e cinco linhas na lista — `msg/ComandoMovimento`, `msg/Deteccao`, `msg/Deteccoes`, `srv/StatusVisao` e `action/VarrerCena`. O `source` do meio é o que faz os outros pacotes enxergarem o primeiro. São três pacotes: o terceiro (`ex04_acoes`) é o servidor da ação do bloco 2.
 
 **Três mensagens, e o que cada uma pede:**
 
 | A mensagem | O que aconteceu | O que fazer |
 |---|---|---|
 | `Check that the following packages have been built: - pb_interfaces` | os nós foram compilados **antes** das interfaces | compile `pb_interfaces`, dê `source`, compile os nós |
-| `Package 'aula06_percepcao' not found ... searching: ['.../install/aula03_visao', '/opt/ros/humble']` | este terminal fez o `source` **antes** do build — a lista mostra onde ele procurou | `source "$PB_WS/install/setup.bash"` neste terminal |
+| `Package 'ex03_percepcao' not found ... searching: ['.../install/ex02_visao', '/opt/ros/humble']` | este terminal fez o `source` **antes** do build — a lista mostra onde ele procurou | `source "$PB_WS/install/setup.bash"` neste terminal |
 | `ModuleNotFoundError: No module named 'pb_interfaces'` | o nó importa a interface, mas o terminal é antigo — ou falta `<depend>pb_interfaces</depend>` no `package.xml` dos nós | terminal novo, com os dois `source`; confira o `package.xml` |
 
 ### Rodar, e ler a mensagem nova
@@ -187,7 +190,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula06_percepcao percepcao.launch.py classe:=tomate_maduro
+ros2 launch ex03_percepcao percepcao.launch.py classe:=tomate_maduro
 ```
 
 **Tem de aparecer:** `detector no ar - classe='tomate_maduro'` e, em seguida, uma linha do monitor por quadro: `t=...  total=2  tomate_maduro(0.98) em (261,333) area=1450 | tomate_maduro(0.99) em (512,216) area=3524`. Cada linha é uma mensagem: a classe, a confiança, a posição e a área de cada objeto — tudo o que o `Int32` jogava fora.
@@ -246,7 +249,7 @@ A ação **não ganha pacote novo**: o pacote de interfaces do projeto cresce. O
 # ── Terminal A · Ctrl+C no launch anterior, e então (ocupa o terminal) ──
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está em Rodar, e ler a mensagem nova}"
 source "$PB_WS/install/setup.bash"
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 **Tem de aparecer:** `servidor da action 'varrer_cena' no ar` e `detector no ar - classe='tomate_maduro'`. Este launch sobe a percepção **e** o servidor da ação.
@@ -290,7 +293,7 @@ Rejeitado é diferente de falhou: o servidor olhou o pedido e disse não, antes 
 
 ```bash
 # ── Terminal B · o cliente ocupa o terminal; depois de uns cinco segundos, Ctrl+C UMA vez ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro
 ```
 
 **Tem de aparecer:** `objetivo aceito - acompanhando (Ctrl+C cancela)` e uma linha de feedback a cada 0,2 s (`... 4.6s  progresso=15%  vistos=2`). Depois do `Ctrl+C`: `pedindo cancelamento...` e `RESULTADO: total_visto=2  confianca_media=0.98  quadros=72  |  cancelada em 4.8s`. No Terminal A: `cancelamento pedido - aceitando` e `varredura CANCELADA em 4.8s`.
@@ -343,7 +346,7 @@ A tarefa tem duas partes, **nesta ordem**: a ação do seu projeto mora no pacot
 
 ### Parte 2 — a ação do seu projeto: usada, e depois definida
 
-[Tarefa da Aula 5 — a ação do seu projeto](../../tutoriais/tarefa-aula05-acoes.md), com o [guia de estudo da Aula 5](../../tutoriais/estudo-aula05-acoes.md) antes dela. **O que fazer:** rodar os três casos de hoje no seu ambiente, e escrever o `.action` do **seu** projeto. **O que usar:** o exemplo `aula07-acoes`, e o pacote de interfaces da parte 1. **Como adequar:** objetivo com parada antecipada, resultado que informa, feedback com uma medida do seu domínio. **Como saber que terminou:** `ros2 interface show` mostra a sua ação, com as três partes. Push na `dev` até domingo, 29/11 — e vale chegar à próxima aula com os três casos já rodados.
+[Tarefa da Aula 5 — a ação do seu projeto](../../tutoriais/tarefa-aula05-acoes.md), com o [guia de estudo da Aula 5](../../tutoriais/estudo-aula05-acoes.md) antes dela. **O que fazer:** rodar os três casos de hoje no seu ambiente, e escrever o `.action` do **seu** projeto. **O que usar:** o exemplo `ex04-acoes`, e o pacote de interfaces da parte 1. **Como adequar:** objetivo com parada antecipada, resultado que informa, feedback com uma medida do seu domínio. **Como saber que terminou:** `ros2 interface show` mostra a sua ação, com as três partes. Push na `dev` até domingo, 29/11 — e vale chegar à próxima aula com os três casos já rodados.
 
 O **servidor** da sua ação fica para depois da próxima aula: esta semana é usar a do exemplo e **definir** a sua.
 
@@ -353,7 +356,7 @@ Se o feedback é um tópico, dá para medir a taxa dele. Com o launch da varredu
 
 ```bash
 # ── Terminal B · o cliente ocupa o terminal por vinte segundos ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=20.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=20.0 -p classe_alvo:=tomate_maduro
 ```
 
 ```bash
@@ -373,7 +376,7 @@ Duas perguntas, as duas respondidas medindo: **(1)** quantos feedbacks por segun
 | Sintoma | O que fazer |
 |---|---|
 | `Check that the following packages have been built: - pb_interfaces` | compile as interfaces primeiro, dê `source`, e só então os nós |
-| `Package 'aula07_acoes' not found` (ou `aula06_percepcao`) | faltou o `source "$PB_WS/install/setup.bash"` **neste** terminal, depois do build |
+| `Package 'ex04_acoes' not found` (ou `ex03_percepcao`) | faltou o `source "$PB_WS/install/setup.bash"` **neste** terminal, depois do build |
 | `The passed action type is invalid` no `send_goal` | é o terminal, e não a ação: `ros2 action list` funciona porque pergunta ao grafo, mas o `send_goal` precisa importar o tipo. `source "$PB_WS/install/setup.bash"` neste terminal |
 | `Waiting for an action server to become available...`, e nada | o servidor não está no ar: confira o Terminal A e `ros2 action list` |
 | `Action servers: 0` no `ros2 action info` | foi cedo demais depois do launch: espere cinco segundos e repita |
@@ -381,7 +384,7 @@ Duas perguntas, as duas respondidas medindo: **(1)** quantos feedbacks por segun
 | `Failed to populate message fields` | o nome de um campo do objetivo está errado: confira com `ros2 interface show pb_interfaces/action/VarrerCena` |
 | `Goal finished with status: ABORTED`, com `percepcao muda` no resumo | o servidor está sem `/vision/deteccoes`: suba pelo launch `varredura.launch.py`, que traz a percepção junto |
 | o `Ctrl+C` no `ros2 action send_goal` não cancelou | é a corrida da ferramenta no Humble: a tarefa segue até o prazo. Para cancelar, use o cliente do exemplo |
-| o cliente mostra um `Traceback` no `Ctrl+C` | você está com a versão antiga do exemplo: refaça o [Pegar o material](#pegar-o-material) e copie `aula07_acoes` de novo |
+| o cliente mostra um `Traceback` no `Ctrl+C` | você está com a versão antiga do exemplo: refaça o [Pegar o material](#pegar-o-material) e copie `ex04_acoes` de novo |
 | `ros2 service type /vision/status` mostra dois tipos | o launch da Aula 3 e o da Aula 5 estão no ar ao mesmo tempo: feche o antigo |
 
 Travou, e nada aqui bate? **Infnet.Online**, com três coisas: o comando exato, a saída completa e o passo em que você está.

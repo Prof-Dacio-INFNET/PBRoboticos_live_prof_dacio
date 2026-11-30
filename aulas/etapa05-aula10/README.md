@@ -7,7 +7,7 @@
 **Terça, 22/09/2026 · sala SJ205 · Etapa 5 (14/09–26/09)**
 
 [:material-file-pdf-box: Slides da Aula 10 (PDF)](apresentacao-aula10.pdf){ .md-button .md-button--primary }
-[:material-code-tags: Exemplo `aula10-bringup`](../../exemplos/aula10-bringup/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex07-bringup`](../../exemplos/ex07-bringup/index.md){ .md-button }
 [:material-cube-outline: Tutorial de URDF e TF](../../tutoriais/urdf-tf-rviz2.md){ .md-button }
 
 !!! danger "O TP2 vence sexta, 25/09 — três dias depois desta aula"
@@ -51,18 +51,18 @@ rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
 
 # 2) o pacote de bringup, para a segunda metade
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula10-bringup/aula10_bringup \
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex07-bringup/ex07_bringup \
       "$PB_WS/src/"
 
 cd "$PB_WS"
-colcon build --packages-select aula10_bringup
+colcon build --packages-select ex07_bringup
 source install/setup.bash
 ```
 
 O conferidor de parâmetros roda solto, sem compilar e sem ROS 2:
 
 ```bash
-python3 /tmp/PBRoboticos_live_prof_dacio/exemplos/aula10-bringup/conferir-params.py
+python3 /tmp/PBRoboticos_live_prof_dacio/exemplos/ex07-bringup/conferir-params.py
 ```
 
 ## Parte 1 — Clínica de URDF e TF
@@ -130,18 +130,18 @@ Essa separação é o ponto arquitetural, e é o mesmo princípio das interfaces
 Launch vocês usam desde a Aula 2. O que muda agora é a escala: sair de "um launch por exemplo" para **um launch que sobe o projeto todo**, que é o que o G3.0 do TP3 vai cobrar em 30/09.
 
 ```bash
-ros2 launch aula10_bringup bringup.launch.py
-ros2 launch aula10_bringup bringup.launch.py modelo:=false   # sem o pacote da Aula 9
+ros2 launch ex07_bringup bringup.launch.py
+ros2 launch ex07_bringup bringup.launch.py modelo:=false   # sem o pacote da Aula 9
 ```
 
-O [`aula10-bringup`](../../exemplos/aula10-bringup/index.md) compõe um sistema pequeno e completo: um subsistema de percepção incluído de outro arquivo, o modelo do robô da Aula 9 ligado por condição, e um YAML de parâmetros que vem de fora. Três mecanismos, e todos os três reaparecem no seu `bringup.launch.py`.
+O [`ex07-bringup`](../../exemplos/ex07-bringup/index.md) compõe um sistema pequeno e completo: um subsistema de percepção incluído de outro arquivo, o modelo do robô da Aula 9 ligado por condição, e um YAML de parâmetros que vem de fora. Três mecanismos, e todos os três reaparecem no seu `bringup.launch.py`.
 
 ### Um launch que sobe sem erro não é um launch que funciona
 
 Subir é o que o launch faz. Funcionar é outra afirmação, e ela precisa de prova:
 
 ```bash
-ros2 launch aula10_bringup bringup.launch.py --show-args   # o que dá para configurar
+ros2 launch ex07_bringup bringup.launch.py --show-args   # o que dá para configurar
 ros2 node list                                             # quem realmente subiu
 ros2 param dump /percepcao/detector                        # com que valores
 ```
@@ -153,8 +153,8 @@ A terceira é a que quase ninguém faz, e é a que pega o erro abaixo.
 Suba o sistema com o arquivo defeituoso que vem no pacote:
 
 ```bash
-ros2 launch aula10_bringup bringup.launch.py \
-  params:=$(ros2 pkg prefix aula10_bringup)/share/aula10_bringup/config/sistema-armadilha.yaml
+ros2 launch ex07_bringup bringup.launch.py \
+  params:=$(ros2 pkg prefix ex07_bringup)/share/ex07_bringup/config/sistema-armadilha.yaml
 ros2 param get /percepcao/detector taxa_hz     # 2.0 — o padrão do código, não o 9.0 do arquivo
 ```
 
@@ -196,7 +196,7 @@ Se algum gate não fechou, **diga no relatório o que não fechou e por quê**. 
 | janelas do RViz2 vazias no WSL2 | bisseção com `turtlesim`; depois `LIBGL_ALWAYS_SOFTWARE=1` |
 | o YAML não muda nada | a chave não casa com o nome do nó — rode o `conferir-params.py` |
 | `ros2 param get` diz `Node not found` | use o nome que o `ros2 node list` imprime, com namespace |
-| `Package 'aula10_bringup' not found` | terminal sem `source install/setup.bash` |
+| `Package 'ex07_bringup' not found` | terminal sem `source install/setup.bash` |
 | `package 'meu_robo_description' not found` | suba com `modelo:=false` |
 | `libexec directory ... does not exist` | `setup.cfg` com o nome antigo do pacote |
 | `git tag --list` não mostra `tp2` | faltou o `--tags` no push |

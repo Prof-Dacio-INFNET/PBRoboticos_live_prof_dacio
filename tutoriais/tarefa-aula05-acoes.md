@@ -10,6 +10,9 @@ vira_no_tp: "TP2 — a ação do domínio"
 
 # Tarefa da Aula 5 — a ação do seu projeto: usada, e depois definida
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Publicada em 16/11/2026 · prazo domingo 29/11, 23h59 · push na `dev`**
 
 !!! danger "Primeiro a parte 1"
@@ -23,7 +26,7 @@ Na Aula 5 você viu duas coisas. Primeiro, as interfaces próprias: um pacote s�
 
 **O que fazer.** Duas coisas: rodar os três casos da aula no seu ambiente, guardando a saída; e escrever o `.action` do **seu** projeto, no seu pacote de interfaces, compilando.
 
-**O que usar.** O exemplo `aula07-acoes` (com o `pb_interfaces` e o `aula06_percepcao`), e o pacote de interfaces que você criou na parte 1.
+**O que usar.** O exemplo `ex04-acoes` (com o `pb_interfaces` e o `ex03_percepcao`), e o pacote de interfaces que você criou na parte 1.
 
 **Como adequar ao seu projeto.** A ação descreve uma tarefa do **seu** domínio que leva mais de um segundo e faz sentido interromper. As três partes ganham o seu vocabulário: um objetivo com condição de parada antecipada, um resultado que informa, e um feedback com uma medida do seu domínio.
 
@@ -48,7 +51,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula07_acoes varredura.launch.py classe:=tomate_maduro
+ros2 launch ex04_acoes varredura.launch.py classe:=tomate_maduro
 ```
 
 **Tem de aparecer:** `servidor da action 'varrer_cena' no ar` e `detector no ar - classe='tomate_maduro'`.
@@ -73,7 +76,7 @@ grep "varrer_cena\|status\|rejected\|resumo" docs/evidencias/tp2/acao-exemplo.tx
 
 ```bash
 # ── Terminal B · caso 3: o cliente ocupa o terminal; depois de uns cinco segundos, Ctrl+C UMA vez ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro 2>&1 | tee -ia docs/evidencias/tp2/acao-exemplo.txt
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=30.0 -p classe_alvo:=tomate_maduro 2>&1 | tee -ia docs/evidencias/tp2/acao-exemplo.txt
 ```
 
 **Tem de aparecer**, depois do `Ctrl+C`: `pedindo cancelamento...` e `RESULTADO: ... cancelada em N.Ns`; e, no Terminal A, `cancelamento pedido - aceitando` e `varredura CANCELADA em N.Ns`. O `tee -ia` grava no arquivo o que passa na tela, sem morrer com o `Ctrl+C`.
@@ -105,7 +108,7 @@ source /opt/ros/humble/setup.bash
 
 ls "$PB_WS/src/$PB_IFACE/CMakeLists.txt"
 cd "$PB_WS/src/$PB_IFACE" && mkdir -p action
-cp /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/pb_interfaces/action/VarrerCena.action "action/$PB_ACAO.action"
+cp /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/pb_interfaces/action/VarrerCena.action "action/$PB_ACAO.action"
 grep -q "action/$PB_ACAO.action" CMakeLists.txt || sed -i "s|^  DEPENDENCIES|  \"action/$PB_ACAO.action\"\n  DEPENDENCIES|" CMakeLists.txt
 grep -n "action" CMakeLists.txt package.xml
 ```
@@ -175,7 +178,7 @@ Por dentro, uma ação é feita de dois tópicos e três serviços (`ros2 topic 
 
 ```bash
 # ── Terminal B · o cliente ocupa o terminal por vinte segundos ──
-ros2 run aula07_acoes cliente_varredura --ros-args -p duracao_s:=20.0 -p classe_alvo:=tomate_maduro
+ros2 run ex04_acoes cliente_varredura --ros-args -p duracao_s:=20.0 -p classe_alvo:=tomate_maduro
 ```
 
 ```bash
@@ -204,7 +207,7 @@ O TP2 (leitura na Aula 6, 23/11) pede a mensagem, o serviço e a **ação** do s
 | `Failed to populate message fields` | o nome de um campo do objetivo está errado: `ros2 interface show pb_interfaces/action/VarrerCena` |
 | `Goal finished with status: ABORTED` | o servidor ficou sem percepção: suba pelo launch `varredura.launch.py`, que traz o detector junto |
 | o `Ctrl+C` no `ros2 action send_goal` não cancelou | é uma corrida da ferramenta no Humble; a tarefa segue até o prazo. Para cancelar, use o cliente do exemplo |
-| o cliente mostra um `Traceback` no `Ctrl+C` | exemplo antigo: baixe o material de novo e copie `aula07_acoes` outra vez |
+| o cliente mostra um `Traceback` no `Ctrl+C` | exemplo antigo: baixe o material de novo e copie `ex04_acoes` outra vez |
 | o `colcon build` do seu pacote reclama do `.action` | nome do arquivo com minúscula inicial, espaço ou sublinhado; campo com maiúscula ou acento; ou um dos dois `---` foi apagado |
 | compila, mas `ros2 interface list` não mostra a ação | o arquivo não entrou na lista do `CMakeLists.txt` (o `grep` do passo 2 mostra), ou faltou o `source` depois do build |
 | `rosidl` reclama de `action_msgs` | `find_package(action_msgs REQUIRED)` e `DEPENDENCIES ... action_msgs` no `CMakeLists.txt`; `<depend>action_msgs</depend>` no `package.xml` |

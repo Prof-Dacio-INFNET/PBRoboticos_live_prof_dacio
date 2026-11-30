@@ -42,6 +42,9 @@ Tudo o que estrutura **o seu projeto do semestre**: o que fazer, em que aplicaç
 
 </div>
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    A tabela de nomes antigos e novos, e o que fazer se você já tinha copiado algum exemplo, está em [Os exemplos mudaram de nome](nomes-dos-exemplos.md).
+
 ## Desafios semanais
 
 Exercícios opcionais, sem nota, publicados junto com as aulas. Servem como aquecimento para o TP da etapa e são o melhor lugar para errar sem custo.

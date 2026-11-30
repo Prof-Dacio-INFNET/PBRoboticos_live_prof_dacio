@@ -1,11 +1,14 @@
 # Aula 4 — O seu TP1, conferido e entregue; e as interfaces do seu projeto
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Segunda, 09/11/2026 · Zoom · 1h30 · Etapa 3 (aula única) · turma live**
 
 [:material-file-pdf-box: Slides da Aula 4 (PDF)](apresentacao-aula04.pdf){ .md-button .md-button--primary }
 [:material-package-variant-closed: Checklist de entrega do TP1](../../tutoriais/checklist-entrega-tp1.md){ .md-button }
 [:material-book-open-variant: Guia de estudo da Aula 4](../../tutoriais/estudo-aula04-interfaces.md){ .md-button }
-[:material-code-tags: Exemplo `aula06-interfaces`](../../exemplos/aula06-interfaces/index.md){ .md-button }
+[:material-code-tags: Exemplo `ex03-interfaces`](../../exemplos/ex03-interfaces/index.md){ .md-button }
 
 ## Como esta página funciona
 
@@ -68,10 +71,10 @@ export PB_WS="$PB_DIR/ros2_ws"
 # o material da disciplina (pode repetir sempre: a linha do rm evita o erro de pasta já existente)
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
-ls /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces
+ls /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces
 ```
 
-**Tem de aparecer:** `README.md`, `aula06_percepcao` e `pb_interfaces`.
+**Tem de aparecer:** `README.md`, `ex03_percepcao` e `pb_interfaces`.
 
 !!! warning "Se a sua taxa está em 5 Hz em vez de 15: o perfil do Fast DDS (corrige o que a página da Aula 3 dizia)"
     Numa máquina só, o ROS 2 Humble entrega as mensagens por **memória compartilhada**. Uma imagem de 640×480 pesa **0,92 MB**, e o segmento de memória padrão é pequeno para ela: quadros caem, sem mensagem de erro, e `/vision/contagem` fica em 5–7 Hz com buracos de até 0,8 s. A cura é um arquivo de perfil que aumenta esse segmento. **A cura por `sysctl` que estava na página da Aula 3 não resolve** — foi testada de novo e retirada; se você a aplicou, ela não atrapalha, só não ajuda.
@@ -123,7 +126,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula03_visao visao.launch.py     # no seu projeto: o SEU pacote e o SEU launch
+ros2 launch ex02_visao visao.launch.py     # no seu projeto: o SEU pacote e o SEU launch
 ```
 
 **Tem de aparecer:** `Publicando /camera/image_raw · fonte=sintetico · 640x480 @15fps` e `Segmentador no ar: /camera/image_raw -> /vision/segmented + /vision/contagem · serviço /vision/status`.
@@ -293,9 +296,9 @@ ros2_ws/src/
 |   |-- srv/StatusVisao.srv
 |   |-- CMakeLists.txt        a lista do que gerar
 |   `-- package.xml           as três linhas do rosidl
-`-- aula06_percepcao/         ament_python: os nós, como desde a Aula 2
-    |-- aula06_percepcao/detector.py
-    |-- aula06_percepcao/monitor.py
+`-- ex03_percepcao/         ament_python: os nós, como desde a Aula 2
+    |-- ex03_percepcao/detector.py
+    |-- ex03_percepcao/monitor.py
     `-- package.xml           <depend>pb_interfaces</depend>
 ```
 
@@ -345,7 +348,7 @@ Tipo, nome e comentário — e mensagens se compõem: um campo pode ser outra me
 ```bash
 # ── Terminal B ────────────────────────────────────────
 ros2 interface show std_srvs/srv/Trigger
-cat /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/pb_interfaces/srv/StatusVisao.srv
+cat /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/pb_interfaces/srv/StatusVisao.srv
 ```
 
 **Tem de aparecer:** no `Trigger`, os três traços e, abaixo, `bool success` e `string message`; no `StatusVisao`, os três traços e cinco campos — `ativo`, `classe_alvo`, `total_detectado`, `confianca_media`, `mensagem`.
@@ -361,23 +364,23 @@ E onde o serviço deixa de servir: quem chama fica esperando. Para "qual o seu e
 ```bash
 # ── Terminal B · UMA LINHA POR VEZ a partir do colcon ──
 : "${PB_WS:?defina PB_USER, PB_DIR e PB_WS — o bloco está em Pegar o material}"
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/pb_interfaces "$PB_WS/src/"
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/aula06_percepcao "$PB_WS/src/"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/pb_interfaces "$PB_WS/src/"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/ex03_percepcao "$PB_WS/src/"
 cd "$PB_WS"
 colcon build --packages-select pb_interfaces
 source install/setup.bash
-colcon build --packages-select aula06_percepcao --symlink-install
+colcon build --packages-select ex03_percepcao --symlink-install
 source install/setup.bash
 ```
 
-**Tem de aparecer:** `Finished <<< pb_interfaces [10.5s]` (de dez a quinze segundos: é o CMake gerando código Python e C++ a partir dos arquivos de texto) e `Finished <<< aula06_percepcao [1.2s]`. O `source` do meio é o que faz o segundo pacote enxergar o primeiro. No dia a dia, `colcon build --symlink-install` sem selecionar nada compila tudo e acerta a ordem sozinho, porque o `package.xml` declara a dependência.
+**Tem de aparecer:** `Finished <<< pb_interfaces [10.5s]` (de dez a quinze segundos: é o CMake gerando código Python e C++ a partir dos arquivos de texto) e `Finished <<< ex03_percepcao [1.2s]`. O `source` do meio é o que faz o segundo pacote enxergar o primeiro. No dia a dia, `colcon build --symlink-install` sem selecionar nada compila tudo e acerta a ordem sozinho, porque o `package.xml` declara a dependência.
 
 ### Três mensagens, e o que cada uma pede
 
 | A mensagem | O que aconteceu | O que fazer |
 |---|---|---|
 | `Check that the following packages have been built: - pb_interfaces` | os nós foram compilados **antes** das interfaces | compile `pb_interfaces`, dê `source`, compile os nós |
-| `Package 'aula06_percepcao' not found ... searching: ['.../install/aula03_visao', '/opt/ros/humble']` | este terminal fez o `source` **antes** do build — a lista mostra onde ele procurou | `source "$PB_WS/install/setup.bash"` neste terminal |
+| `Package 'ex03_percepcao' not found ... searching: ['.../install/ex02_visao', '/opt/ros/humble']` | este terminal fez o `source` **antes** do build — a lista mostra onde ele procurou | `source "$PB_WS/install/setup.bash"` neste terminal |
 | `ModuleNotFoundError: No module named 'pb_interfaces'` | o nó importa a interface, mas o terminal é antigo — ou falta `<depend>pb_interfaces</depend>` no `package.xml` dos nós | terminal novo, com os dois `source`; confira o `package.xml` |
 
 As três têm a mesma cura em ordem diferente: interfaces compiladas, e `source` feito **depois**, neste terminal.
@@ -397,7 +400,7 @@ ros2 interface show pb_interfaces/msg/Deteccoes
 ```bash
 # ── Terminal A · Ctrl+C no launch da Aula 3, e então (ocupa o terminal) ──
 source "$PB_WS/install/setup.bash"
-ros2 launch aula06_percepcao percepcao.launch.py classe:=tomate_maduro
+ros2 launch ex03_percepcao percepcao.launch.py classe:=tomate_maduro
 ```
 
 **Tem de aparecer:** `detector no ar - classe='tomate_maduro'` e, em seguida, uma linha do monitor por quadro: `t=...  total=2  tomate_maduro(0.98) em (261,333) area=1450 | tomate_maduro(0.99) em (512,216) area=3524`. Cada linha é uma mensagem: a classe, a confiança, a posição e a área de cada objeto — tudo o que o `Int32` jogava fora. A classe entrou por parâmetro, no launch.
@@ -413,7 +416,7 @@ ros2 service call /vision/status pb_interfaces/srv/StatusVisao "{}"
 
 ### Quem consome a interface
 
-Em `aula06_percepcao/detector.py`, a interface é um `import` como outro qualquer — e é esse `import` que falha quando falta o `source`:
+Em `ex03_percepcao/detector.py`, a interface é um `import` como outro qualquer — e é esse `import` que falha quando falta o `source`:
 
 ```python
 from pb_interfaces.msg import Deteccao, Deteccoes
@@ -431,7 +434,7 @@ A tarefa tem duas partes, **nesta ordem**. A parte 1 é a entrega do TP1. A part
 
 ### Parte 1 — a entrega do TP1, em ordem
 
-**O que fazer:** entregar o TP1 — no Moodle (oficial) e no GitHub (complementar e obrigatório). **O que usar:** o seu repositório `pb-live-<usuario>`, os blocos desta página e o [checklist de entrega](../../tutoriais/checklist-entrega-tp1.md). **Como adequar ao seu projeto:** onde os blocos dizem `aula03_visao`, entra o **seu** pacote; onde dizem tomate, entra o **seu** objeto. **Como saber que terminou:** o bloco do passo 5 responde sem pendências, e o Moodle mostra o envio concluído.
+**O que fazer:** entregar o TP1 — no Moodle (oficial) e no GitHub (complementar e obrigatório). **O que usar:** o seu repositório `pb-live-<usuario>`, os blocos desta página e o [checklist de entrega](../../tutoriais/checklist-entrega-tp1.md). **Como adequar ao seu projeto:** onde os blocos dizem `ex02_visao`, entra o **seu** pacote; onde dizem tomate, entra o **seu** objeto. **Como saber que terminou:** o bloco do passo 5 responde sem pendências, e o Moodle mostra o envio concluído.
 
 **Passo 1 — as quatro perguntas, no SEU sistema, com as respostas guardadas.** Suba o seu launch no Terminal A (o bloco de [O sistema no ar](#o-sistema-no-ar-e-quatro-perguntas), com o seu pacote). Depois:
 
@@ -522,7 +525,7 @@ Quantas vezes uma é maior do que a outra? E o que isso muda numa rede sem fio, 
 | `git merge --ff-only main` falha | houve commit direto na `entrega-tp1`: volte para a `dev` e leve ao Infnet.Online a saída de `git log --oneline --graph --all -8` |
 | `tag 'tp1' already exists` | a tag já foi criada. Para refazer **antes do prazo**: `git tag -d tp1 && git push origin :refs/tags/tp1`, e crie de novo |
 | `Check that the following packages have been built: - pb_interfaces` | compile as interfaces primeiro, dê `source`, e só então os nós |
-| `Package 'aula06_percepcao' not found` | faltou o `source "$PB_WS/install/setup.bash"` **neste** terminal, depois do build |
+| `Package 'ex03_percepcao' not found` | faltou o `source "$PB_WS/install/setup.bash"` **neste** terminal, depois do build |
 | `ModuleNotFoundError: No module named 'pb_interfaces'` | terminal antigo, ou falta `<depend>pb_interfaces</depend>` no `package.xml` dos nós |
 | o pacote compila, mas `ros2 interface list` não mostra nada | faltam as três linhas do `package.xml`, ou o arquivo não está na lista do `CMakeLists.txt` |
 | o `Header` não resolve na compilação | `<depend>std_msgs</depend>` no `package.xml` **e** `DEPENDENCIES std_msgs` no `CMakeLists.txt` |

@@ -1,10 +1,13 @@
 # Guia de estudo — Aula 4: as interfaces do seu projeto
 
+!!! warning "Os exemplos mudaram de nome em 30/11"
+    As pastas e os pacotes dos exemplos deixaram de usar o número da aula da turma presencial: `aula03_visao` agora é `ex02_visao`, `aula06_percepcao` é `ex03_percepcao`, `aula07_acoes` é `ex04_acoes`, e `aula09-metrica` é `ex05-banco-de-provas`. **Esta página já está com os nomes novos.** Se você copiou ou compilou algum exemplo antes de 30/11, veja [a tabela de nomes e o que fazer](../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
+
 **Semana de 16/11 a 22/11 · Etapas 3–4 · turma live.** As interfaces próprias não couberam na Aula 4 (09/11): foram apresentadas na [Aula 5](../aulas/etapa04-aula05/index.md), em 16/11, e este guia reproduz no seu repositório o que o professor rodou lá. Depois dele vem a [tarefa da Aula 4](tarefa-aula04-interfaces.md) (prazo **domingo 22/11**, push na `dev`), e só então o [guia de estudo da Aula 5](estudo-aula05-acoes.md), sobre ações. Tempo total: **2h a 3h**, em duas sessões.
 
 | Sessão | O quê | Tempo | Resultado |
 |---|---|---|---|
-| 1 (logo depois da Aula 5) | Seções 1 e 2 — ler, reproduzir os dois pacotes do exemplo com as saídas esperadas | 60–80 min | `pb_interfaces` e `aula06_percepcao` compilando no **seu** repositório; `interface show` funcionando |
+| 1 (logo depois da Aula 5) | Seções 1 e 2 — ler, reproduzir os dois pacotes do exemplo com as saídas esperadas | 60–80 min | `pb_interfaces` e `ex03_percepcao` compilando no **seu** repositório; `interface show` funcionando |
 | 2 (até o fim de semana) | Seção 3 (anatomia dos dois pacotes) + passos 1–5 da tarefa | 60–90 min | o seu `<projeto>_interfaces`; `/vision/status` migrado; `/vision/deteccoes` publicando |
 | — | Seção 4 (autoavaliação) antes do push | 10 min | commit na `dev` até 22/11 |
 
@@ -15,7 +18,7 @@
 
 ## Cenas dos últimos episódios
 
-Desde a Aula 2 os seus nós vivem num pacote `ament_python`, todo tópico tem um **tipo**, e cada terminal precisa do `source install/setup.bash`. Na Aula 3 o sistema publicou um `Int32` em `/vision/contagem` e respondeu ao `/vision/status` com um `Trigger` — e sobrou um incômodo: o número ficou preso dentro de uma frase. Na Aula 5 o professor mostrou a saída: um pacote só de definições (`pb_interfaces`) ao lado do pacote dos nós (`aula06_percepcao`). Aqui você reproduz isso no seu repositório.
+Desde a Aula 2 os seus nós vivem num pacote `ament_python`, todo tópico tem um **tipo**, e cada terminal precisa do `source install/setup.bash`. Na Aula 3 o sistema publicou um `Int32` em `/vision/contagem` e respondeu ao `/vision/status` com um `Trigger` — e sobrou um incômodo: o número ficou preso dentro de uma frase. Na Aula 5 o professor mostrou a saída: um pacote só de definições (`pb_interfaces`) ao lado do pacote dos nós (`ex03_percepcao`). Aqui você reproduz isso no seu repositório.
 
 Sobre os blocos de comando: cada bloco diz, na primeira linha, em qual terminal roda, e pode ser colado inteiro. Comando que ocupa o terminal é o último do bloco.
 
@@ -24,7 +27,7 @@ Sobre os blocos de comando: cada bloco diz, na primeira linha, em qual terminal 
 | Fonte | O quê | Minutos | Depois você responde |
 |---|---|---|---|
 | [Página da Aula 5](../aulas/etapa04-aula05/index.md) | Bloco 1 | 10 | quando vale criar uma interface própria; por que o pacote é separado; o que o `Header` carrega |
-| [README do exemplo `aula06-interfaces`](../exemplos/aula06-interfaces/index.md) | inteiro | 8 | o que cada um dos dois pacotes contém; o que é a "confiança" do exemplo |
+| [README do exemplo `ex03-interfaces`](../exemplos/ex03-interfaces/index.md) | inteiro | 8 | o que cada um dos dois pacotes contém; o que é a "confiança" do exemplo |
 | Docs do Humble — [Creating custom msg and srv files](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Custom-ROS2-Interfaces.html) | até "Test the new interfaces" | 12 | o que `rosidl_generate_interfaces` faz; por que `ament_cmake`; os tipos primitivos permitidos num `.msg` |
 
 Os dois conceitos que organizam tudo. **Interface é contrato gerado**: o `.msg` vira código C++ e Python pelo `rosidl`, dentro de um pacote `ament_cmake` separado — por isso ele é compilado antes e tem `source` antes de qualquer nó que o importe. **Tipo pronto é a resposta certa até deixar de ser**: `Int32` para "quantos?"; interface própria quando três ou mais campos andam sempre juntos; JSON dentro de `String` nunca.
@@ -43,12 +46,12 @@ source /opt/ros/humble/setup.bash
 cd "$PB_DIR" && git checkout dev && git pull
 rm -rf /tmp/PBRoboticos_live_prof_dacio
 cd /tmp && git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git
-cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/pb_interfaces \
-      /tmp/PBRoboticos_live_prof_dacio/exemplos/aula06-interfaces/aula06_percepcao "$PB_WS/src/"
-ls "$PB_WS/src/pb_interfaces" "$PB_WS/src/aula06_percepcao"
+cp -r /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/pb_interfaces \
+      /tmp/PBRoboticos_live_prof_dacio/exemplos/ex03-interfaces/ex03_percepcao "$PB_WS/src/"
+ls "$PB_WS/src/pb_interfaces" "$PB_WS/src/ex03_percepcao"
 ```
 
-Esperado: `pb_interfaces/`: `CMakeLists.txt  action  msg  package.xml  srv` — repare que **não há código**, só definições. `aula06_percepcao/`: `aula06_percepcao  config  launch  package.xml  resource  setup.cfg  setup.py` — a mesma anatomia dos pacotes das Aulas 2 e 3.
+Esperado: `pb_interfaces/`: `CMakeLists.txt  action  msg  package.xml  srv` — repare que **não há código**, só definições. `ex03_percepcao/`: `ex03_percepcao  config  launch  package.xml  resource  setup.cfg  setup.py` — a mesma anatomia dos pacotes das Aulas 2 e 3.
 
 **2.1 — Compilar na ordem certa.**
 
@@ -58,18 +61,18 @@ Esperado: `pb_interfaces/`: `CMakeLists.txt  action  msg  package.xml  srv` — 
 cd "$PB_WS"
 colcon build --packages-select pb_interfaces
 source install/setup.bash
-colcon build --packages-select aula06_percepcao --symlink-install
+colcon build --packages-select ex03_percepcao --symlink-install
 source install/setup.bash
 ```
 
-Esperado: `Finished <<< pb_interfaces [10.5s]` (de dez a quinze segundos, mais em máquina lenta: é o CMake gerando código, e por isso demora mais do que um pacote Python) e depois `Finished <<< aula06_percepcao [1.2s]`.
+Esperado: `Finished <<< pb_interfaces [10.5s]` (de dez a quinze segundos, mais em máquina lenta: é o CMake gerando código, e por isso demora mais do que um pacote Python) e depois `Finished <<< ex03_percepcao [1.2s]`.
 
 Agora conheça, de propósito, as **três mensagens** de quando a ordem sai errada — elas dizem o que falta, e vale tê-las visto uma vez:
 
 | A mensagem | Como provocar | O que ela pede |
 |---|---|---|
-| `Check that the following packages have been built: - pb_interfaces` | apague `build/pb_interfaces` e `install/pb_interfaces`, abra um terminal novo e compile só o `aula06_percepcao` | interfaces primeiro, `source`, depois os nós |
-| `Package 'aula06_percepcao' not found ... searching: [...]` | rode o launch num terminal que fez o `source` **antes** do build | `source "$PB_WS/install/setup.bash"` neste terminal — a lista mostra onde ele procurou |
+| `Check that the following packages have been built: - pb_interfaces` | apague `build/pb_interfaces` e `install/pb_interfaces`, abra um terminal novo e compile só o `ex03_percepcao` | interfaces primeiro, `source`, depois os nós |
+| `Package 'ex03_percepcao' not found ... searching: [...]` | rode o launch num terminal que fez o `source` **antes** do build | `source "$PB_WS/install/setup.bash"` neste terminal — a lista mostra onde ele procurou |
 | `ModuleNotFoundError: No module named 'pb_interfaces'` | rode o nó num terminal antigo, ou tire o `<depend>pb_interfaces</depend>` do `package.xml` dos nós | terminal novo com os dois `source`; confira o `package.xml` |
 
 No dia a dia, `colcon build --symlink-install` sem selecionar nada compila tudo e **acerta a ordem sozinho**, porque o `package.xml` dos nós declara `<depend>pb_interfaces</depend>`.
@@ -95,7 +98,7 @@ export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 source /opt/ros/humble/setup.bash
 source "$PB_WS/install/setup.bash"
-ros2 launch aula06_percepcao percepcao.launch.py classe:=tomate_maduro
+ros2 launch ex03_percepcao percepcao.launch.py classe:=tomate_maduro
 ```
 
 Esperado: `detector no ar - classe='tomate_maduro' - publica pb_interfaces/Deteccoes em /vision/deteccoes - servico /vision/status (pb_interfaces/StatusVisao)` e, do `monitor`, uma linha por quadro:
@@ -129,9 +132,9 @@ Esperado no `service call`: `ativo=True, classe_alvo='tomate_maduro', total_dete
 
 **`srv/StatusVisao.srv`.** Requisição vazia acima do `---`; resposta com `bool ativo`, `string classe_alvo`, `uint32 total_detectado`, `float32 confianca_media`, `string mensagem`. A pergunta é sempre a mesma; a resposta carrega o vocabulário do projeto.
 
-**`aula06_percepcao/detector.py` — o consumidor.** Localize: `from pb_interfaces.msg import Deteccao, Deteccoes` e `from pb_interfaces.srv import StatusVisao` (é isto que falha sem o `source`); `self.create_publisher(Deteccoes, '/vision/deteccoes', 10)` e `self.create_service(StatusVisao, '/vision/status', …)`; em `processar()`, para cada contorno, `d = Deteccao(); d.classe = self.classe; d.confianca = area / área do fecho convexo` — a **solidez**, não uma probabilidade, e o comentário diz isso em voz alta —; `msg.header.stamp = now`, `msg.deteccoes.append(d)`, `msg.total = len(…)`; em `responder_status()`, os campos tipados preenchidos um a um. O `package.xml` deste pacote tem `<depend>pb_interfaces</depend>` — é o que faz o `colcon` compilar na ordem certa quando você manda compilar tudo de uma vez.
+**`ex03_percepcao/detector.py` — o consumidor.** Localize: `from pb_interfaces.msg import Deteccao, Deteccoes` e `from pb_interfaces.srv import StatusVisao` (é isto que falha sem o `source`); `self.create_publisher(Deteccoes, '/vision/deteccoes', 10)` e `self.create_service(StatusVisao, '/vision/status', …)`; em `processar()`, para cada contorno, `d = Deteccao(); d.classe = self.classe; d.confianca = area / área do fecho convexo` — a **solidez**, não uma probabilidade, e o comentário diz isso em voz alta —; `msg.header.stamp = now`, `msg.deteccoes.append(d)`, `msg.total = len(…)`; em `responder_status()`, os campos tipados preenchidos um a um. O `package.xml` deste pacote tem `<depend>pb_interfaces</depend>` — é o que faz o `colcon` compilar na ordem certa quando você manda compilar tudo de uma vez.
 
-**`aula06_percepcao/monitor.py`.** Assina `/vision/deteccoes` e imprime uma linha legível — é o "cliente" que mostra por que a mensagem nova vale o trabalho. **`cena.py`** desenha a cena sintética e converte `Image → numpy` sem `cv_bridge`. **`launch/percepcao.launch.py`** declara `fonte` (`sintetico | topico`) e `classe`; com `fonte:=topico` o detector assina o `/camera/image_raw` do seu publicador da Aula 3 — é assim que o pipeline do TP1 ganha a mensagem nova sem trocar a câmera.
+**`ex03_percepcao/monitor.py`.** Assina `/vision/deteccoes` e imprime uma linha legível — é o "cliente" que mostra por que a mensagem nova vale o trabalho. **`cena.py`** desenha a cena sintética e converte `Image → numpy` sem `cv_bridge`. **`launch/percepcao.launch.py`** declara `fonte` (`sintetico | topico`) e `classe`; com `fonte:=topico` o detector assina o `/camera/image_raw` do seu publicador da Aula 3 — é assim que o pipeline do TP1 ganha a mensagem nova sem trocar a câmera.
 
 **A ponte para a Etapa 4.** Quando um objeto é encoberto — por outro da mesma classe, ou pelo distrator azul —, a área e a confiança mudam: o detector tem um sinal interno de que algo saiu do esperado. Um detector treinado produz esse sinal de forma direta e calibrada — é a Aula 7 (30/11). O que **não** muda é a mensagem: classe, confiança e posição servem para os dois. Trocar o miolo sem trocar o contrato é a razão de esta aula vir antes daquela.
 
