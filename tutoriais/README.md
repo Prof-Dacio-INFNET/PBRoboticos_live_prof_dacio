@@ -33,6 +33,9 @@ Todos os guias de setup **validam os pré-requisitos antes de instalar** e fixam
 | [Primeiros nós — tópicos e serviços](tarefa-aula02-primeiros-nos.md) | Aula 2 | estrutura de pacote e o serviço do TP1 |
 | [Pipeline de visão — Parte A (01/11) e Parte B (08/11)](tarefa-aula03-visao.md) · [guia de estudo](estudo-aula03-visao.md) | Aula 3 (+ semana de 02/11, sem aula) | itens 1, 3 e 4 do TP1: gates G1.1 a G1.4 |
 | [As interfaces do seu projeto (22/11)](tarefa-aula04-interfaces.md) · [guia de estudo](estudo-aula04-interfaces.md) | Aula 4 — depois da entrega do TP1 | pacote de interfaces, `.msg` e `.srv` do domínio: os primeiros gates do TP2 |
+| [A ação do seu projeto (29/11)](tarefa-aula05-acoes.md) · [guia de estudo](estudo-aula05-acoes.md) | Aula 5 | o arquivo `.action` do projeto |
+| [O servidor da sua ação (06/12)](tarefa-aula06-servidor-acao.md) · [guia de estudo](estudo-aula06-servidor-acao.md) | Aulas 6 e 7 | a ação central do TP2, com servidor, cliente e cancelamento |
+| [Rastreamento, métrica e parâmetros (com a entrega, 11/12)](tarefa-aula08-rastreamento-parametros.md) | Aula 8 | o rastreamento com filtro e métrica, os parâmetros com troca ao vivo e o URDF: o fecho do TP2 |
 
 ## Uma regra que economiza horas
 

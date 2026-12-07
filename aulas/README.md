@@ -14,8 +14,8 @@ O bloco tem dez etapas de conteúdo distribuídas em dois trimestres (**26T4**, 
 | [Aula 4](etapa03-aula04/index.md) | 09/11/2026 | 3 | **O TP1, conferido e entregue** (entrega sexta 13/11) | <span class="pb-tag ok">dada</span> |
 | [Aula 5](etapa04-aula05/index.md) | 16/11/2026 | 4 | **Interfaces próprias** · ações pelo lado de quem usa · [guia das interfaces](../tutoriais/estudo-aula04-interfaces.md) · [guia das ações](../tutoriais/estudo-aula05-acoes.md) | <span class="pb-tag ok">dada</span> |
 | [Aula 6](etapa04-aula06/index.md) | 23/11/2026 | 4 | O servidor da ação, por dentro · **leitura do TP2** · [guia de estudo](../tutoriais/estudo-aula06-servidor-acao.md) · sem encontro ao vivo: revisada na Aula 7 | <span class="pb-tag ok">material publicado</span> |
-| [Aula 7](etapa05-aula07/index.md) | 30/11/2026 | 5 | **A Aula 6, revisada com a turma** · a régua antes do detector (banco de provas) | <span class="pb-tag next">atual</span> |
-| Aula 8 | 07/12/2026 | 5 | Detector treinado e rastreamento · parâmetros e URDF (entrega do TP2 sexta 11/12) | planejada |
+| [Aula 7](etapa05-aula07/index.md) | 30/11/2026 | 5 | **A Aula 6, revisada com a turma** · leitura do TP2 (a régua ficou para a Aula 8) | <span class="pb-tag ok">dada</span> |
+| [Aula 8](etapa05-aula08/index.md) | 07/12/2026 | 5 | **A régua, o detector treinado e o rastreamento** · parâmetros no arquivo, com troca ao vivo · [tarefa](../tutoriais/tarefa-aula08-rastreamento-parametros.md) (entrega do TP2 sexta 11/12) | <span class="pb-tag next">atual</span> |
 | Aula 9 | 14/12/2026 | 6 | O mundo, a deriva e o mapa que corrige | planejada |
 | — | recesso | — | 21/12/2026 a 24/01/2027 | |
 | Aula 10 | 25/01/2027 | 6 | SLAM Toolbox · **leitura do TP3** | planejada |

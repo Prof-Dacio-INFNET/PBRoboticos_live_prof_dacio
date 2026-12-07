@@ -70,6 +70,9 @@ A percepção estava no ar, publicando quinze vezes por segundo, e o servidor n�
 
 ## Bloco 4 — O passo seguinte: a régua antes do detector
 
+!!! info "Este bloco não coube na aula de 30/11"
+    Os blocos 1 a 3 foram dados ao vivo; este ficou para a **[Aula 8](../etapa05-aula08/index.md)**, que abre com ele e continua com o detector treinado. O texto abaixo segue valendo como referência: é o mesmo conteúdo, com mais detalhe.
+
 ### Por que a cor acaba — e por que medir vem antes
 
 A segmentação por cor responde a uma pergunta: **"onde há vermelho?"**. Ela nunca respondeu "onde há um tomate?", e isso não era um problema enquanto a única coisa vermelha na cena era o tomate. O que quebra não é a técnica: é a cena. Entra um pano vermelho ao fundo, a luz da tarde muda, o objeto aparece parcialmente escondido. Cada caso tem conserto, e cada conserto é mais uma condição no código — que ninguém sabe justificar.
@@ -147,7 +150,7 @@ Ele não erra um pouco em todo lugar: **funciona perfeitamente até entrar uma m
 
 A segunda leitura: o `hsv_adaptativo` acha o alvo em 100% dos quadros — **e inventa mais**: o falso positivo sobe de 6,7% para 10,0%. Um detector mais sensível enxerga mais, inclusive o que não existe. Onde ficar nesse par é decisão de projeto, e não de programação.
 
-Na próxima aula o detector treinado entra **nesta** régua: o mesmo vídeo, a mesma regra, um número comparável. Quem quiser ler adiante: a [página herdada da turma presencial](../etapa05-aula09/index.md) cobre o mesmo banco de provas com mais detalhe.
+Na [Aula 8](../etapa05-aula08/index.md) o detector treinado entra **nesta** régua: o mesmo vídeo, a mesma regra, um número comparável. Quem quiser ler adiante: a [página herdada da turma presencial](../etapa05-aula09/index.md) cobre o mesmo banco de provas com mais detalhe.
 
 ## A tarefa da semana
 
@@ -179,4 +182,4 @@ Travou, e nada aqui bate? **Infnet.Online**, com três coisas: o comando exato, 
 
 ## Próximo encontro: Aula 8, segunda 07/12
 
-**O detector treinado e o rastreamento — medidos com a régua de hoje.** Sai a segmentação por cor, entra um detector treinado, e um filtro que suaviza a trajetória; a mensagem continua a mesma. E os parâmetros no arquivo, trocados com o sistema no ar.
+[Página da Aula 8](../etapa05-aula08/index.md) — **A régua (que ficou desta aula), o detector treinado e o rastreamento.** Sai a segmentação por cor, entra um detector treinado, e um filtro que suaviza a trajetória; a mensagem continua a mesma. E os parâmetros no arquivo, trocados com o sistema no ar.

@@ -23,7 +23,9 @@ Thumbs.db
 docs/
 site/
 
-# gerados pelo exemplo de metrica (aula 9)
+# gerados pelos exemplos de metrica e de rastreamento
 exemplos/ex05-banco-de-provas/cena.avi
 exemplos/ex05-banco-de-provas/rotulos.csv
 exemplos/ex05-banco-de-provas/saida_*.avi
+exemplos/ex09-rastreamento/saida_*.avi
+exemplos/ex09-rastreamento/saida_*.png

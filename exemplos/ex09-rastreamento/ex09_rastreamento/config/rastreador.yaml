@@ -1,0 +1,15 @@
+# Parametros do rastreador. O launch carrega este arquivo:
+#   ros2 launch ex09_rastreamento rastreador.launch.py
+# Com o no no ar, os quatro primeiros podem ser trocados sem reiniciar:
+#   ros2 param set /rastreador limiar_confianca 0.5
+rastreador:
+  ros__parameters:
+    limiar_confianca: 0.25      # 0 a 1. Abaixo disto o detector descarta a deteccao
+    frequencia_hz: 5.0          # quantos quadros por segundo o no processa
+    max_perdidos: 10            # quadros que o filtro sustenta o alvo sem deteccao
+    classes_alvo: ['person']    # classes do modelo que valem como "o meu objeto"
+    classe_publicada: pessoa    # o rotulo do SEU dominio, que vai na mensagem
+    pasta_modelo: ~/pb-modelos  # onde estao yolov4-tiny.cfg, .weights e coco.names
+    tamanho_entrada: 416        # 320 e mais rapido e ve menos; 416 e o padrao do modelo
+    video: ~/pb-modelos/vtest.avi   # a fonte de imagem deste exemplo (repete ao acabar)
+    publicar_imagem: false      # true = publica o quadro anotado em /vision/rastreamento

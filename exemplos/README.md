@@ -13,10 +13,11 @@ Pacotes ROS 2 prontos para rodar, usados em aula e pensados para serem **copiado
 | [`ex02-visao-por-cor`](ex02-visao-por-cor/index.md) | Aula 3 | `câmera → segmentação HSV → contagem → serviço`, tudo parametrizado | itens 3 e 4 do TP1 | `aula03-visao` |
 | [`ex03-interfaces`](ex03-interfaces/index.md) | Aulas 4 e 5 | pacote de interfaces próprias (`.msg`/`.srv`/`.action`) e um nó publicando nelas | vocabulário próprio do TP2 | `aula06-interfaces` |
 | [`ex04-acoes`](ex04-acoes/index.md) | Aulas 5 e 6 | ação com feedback, sucesso antecipado, aborto e cancelamento real | a ação central do TP2 | `aula07-acoes` |
-| [`ex05-banco-de-provas`](ex05-banco-de-provas/index.md) | Aula 7 | banco de provas de detectores: vídeo rotulado, três detectores, uma régua | a métrica do rastreamento no TP2 | `aula09-metrica` |
-| [`ex06-urdf`](ex06-urdf/index.md) | adiante | URDF mínimo com câmera, TF e RViz2 | o URDF do TP2 | `aula09-urdf` |
+| [`ex05-banco-de-provas`](ex05-banco-de-provas/index.md) | Aulas 7 e 8 | banco de provas de detectores: vídeo rotulado, três detectores, uma régua | a métrica do rastreamento no TP2 | `aula09-metrica` |
+| [`ex06-urdf`](ex06-urdf/index.md) | Aula 8 (tutorial) | URDF mínimo com câmera, TF e RViz2 | o URDF do TP2 | `aula09-urdf` |
 | [`ex07-bringup`](ex07-bringup/index.md) | adiante | um comando sobe o sistema inteiro: launch composto, YAML que chega (e que não chega) | o bringup do TP3 | `aula10-bringup` |
 | [`ex08-mundo`](ex08-mundo/index.md) | adiante | mundo mínimo sem Gazebo: `/scan`, `/odom`, a árvore de TF e a deriva medida | o mundo do TP3 | `aula11-mundo` |
+| [`ex09-rastreamento`](ex09-rastreamento/index.md) | Aula 8 | detector treinado (YOLOv4-tiny pelo `cv2.dnn`) e rastreador com filtro de Kalman, medidos na régua do `ex05`; nó com parâmetros em YAML e troca ao vivo | o rastreamento e a parametrização do TP2 | — (nasceu nesta turma) |
 | [`extra-demo-visual`](extra-demo-visual/index.md) | extra | webcam real: setas de movimento e marcadores impressos disparando serviços | a ponte percepção → ação | `aula07-demo-visual` |
 
 Os exemplos têm uma **sequência própria desta turma** (`ex01`, `ex02`, …), na ordem em que aparecem aqui. Até 30/11 eles tinham o número da aula da turma presencial; a tabela de nomes, e o que fazer se você já tinha copiado algum, está em [Os exemplos mudaram de nome](../recursos/nomes-dos-exemplos.md).

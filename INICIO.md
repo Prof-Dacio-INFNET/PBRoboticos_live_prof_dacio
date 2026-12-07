@@ -59,25 +59,22 @@ Aulas às **segundas-feiras à noite, pelo Zoom** (1h30, gravadas) · Prof. Dác
 
 ## Aula mais recente
 
-**Aula 7 — segunda, 30/11/2026 — A Aula 6, com a turma: o servidor da ação, revisado; e a régua antes do detector** <span class="pb-tag next">atual</span>
+**Aula 8 — segunda, 07/12/2026 — A régua, o detector treinado e o rastreamento; os parâmetros no arquivo** <span class="pb-tag next">atual</span>
 
-A Aula 6 foi publicada em 23/11 e estudada pelo material, sem encontro ao vivo. A Aula 7 a **revisou com a turma** — as três decisões do servidor, a ordem do laço, os três casos ao vivo (abortar, o servidor surdo, a cura), o caminho até o servidor do seu projeto e a **leitura do TP2** — e abriu o assunto seguinte: **a régua antes do detector**, com um banco de provas que mede três detectores sobre o mesmo vídeo.
+A última aula antes da entrega do TP2. Abriu com **a régua** (o bloco que não coube na Aula 7): três detectores por cor medidos sobre o mesmo vídeo. Depois, um **detector treinado** (YOLOv4-tiny, pelo OpenCV que já está instalado) e um **rastreador** com filtro de Kalman, postos na mesma régua — o filtro dobra a taxa de alvo mantido, e cobra em falso positivo. Por fim, o mesmo código dentro de um **nó**: a mensagem das Aulas 4 e 5, os parâmetros num YAML, e um deles trocado com o nó no ar.
 
-[Conteúdo e slides da Aula 7](aulas/etapa05-aula07/index.md){ .md-button .md-button--primary }
-[Página da Aula 6](aulas/etapa04-aula06/index.md){ .md-button }
+[Conteúdo e slides da Aula 8](aulas/etapa05-aula08/index.md){ .md-button .md-button--primary }
+[Tarefa da Aula 8](tutoriais/tarefa-aula08-rastreamento-parametros.md){ .md-button }
 [TP2 — enunciado, checklist e gates](recursos/tp2.md){ .md-button }
 
-!!! note "Tarefa da semana: o servidor da sua ação (push na `dev` até domingo, 06/12)"
-    [Guia de estudo da Aula 6](tutoriais/estudo-aula06-servidor-acao.md) → [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md): o servidor e o cliente da ação do **seu** projeto, respondendo e cancelando, com a evidência em `docs/evidencias/tp2/`.
+!!! tip "TP2: entrega na sexta, 11/12, no Moodle"
+    A página [TP2 — enunciado, checklist e gates](recursos/tp2.md) traz o que se entrega, o checklist de verificação e o calendário desta turma. **Não vai dar tempo de tudo?** Entregue o que funciona, e declare o que não funciona — e por quê.
 
-!!! note "Antes dela: as duas tarefas anteriores"
-    [Tarefa da Aula 4](tutoriais/tarefa-aula04-interfaces.md) — o seu pacote de interfaces, com a mensagem e o serviço — e [tarefa da Aula 5](tutoriais/tarefa-aula05-acoes.md) — o arquivo da sua ação. Sem as duas, não há o que servir.
+!!! note "Tarefa da semana: o rastreamento do seu projeto (fecha com a entrega)"
+    [Tarefa da Aula 8](tutoriais/tarefa-aula08-rastreamento-parametros.md): o detector e o rastreador sobre o **seu** objeto, medidos sem e com o filtro; o nó do seu pacote com os parâmetros num YAML, e um deles trocado ao vivo; e o URDF, pelo tutorial [URDF, TF e RViz2](tutoriais/urdf-tf-rviz2.md).
 
-!!! note "Para adiantar (opcional): o banco de provas"
-    Na [página da Aula 7](aulas/etapa05-aula07/index.md#o-banco-de-provas-tres-detectores-uma-regua): rode os três detectores sobre o mesmo vídeo, e escreva no `PROJETO.md` qual erro dói mais no seu domínio.
-
-!!! tip "TP2: entrega na sexta, 11/12"
-    O enunciado oficial está no Moodle. A página [TP2 — enunciado, checklist e gates](recursos/tp2.md) traz a versão lida em aula, com o calendário desta turma e o bloco para o seu `PROJETO.md`.
+!!! note "Antes dela, na ordem: o que ainda estiver aberto"
+    [Tarefa da Aula 4](tutoriais/tarefa-aula04-interfaces.md) (o pacote de interfaces) → [tarefa da Aula 5](tutoriais/tarefa-aula05-acoes.md) (o arquivo da ação) → [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md) (o servidor e o cliente, cancelando). A Aula 7 revisou esse caminho com a turma: [página da Aula 7](aulas/etapa05-aula07/index.md).
 
 !!! warning "TP1: entregou, ou não entregou?"
     A devolutiva do TP1 sai pelo Moodle. Quem não entregou, ou entregou pela metade, escreve no **Infnet.Online** com o que existe: o TP2 é construído em cima do TP1, e o caminho se combina por lá.

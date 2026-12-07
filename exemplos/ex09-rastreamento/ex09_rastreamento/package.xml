@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ex09_rastreamento</name>
+  <version>0.1.0</version>
+  <description>Detector treinado (YOLO pelo cv2.dnn) e rastreador com filtro, publicando Deteccoes, com parametros em YAML.</description>
+  <maintainer email="dacioms@exemplo.com">Dacio Moreira de Souza</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>pb_interfaces</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
