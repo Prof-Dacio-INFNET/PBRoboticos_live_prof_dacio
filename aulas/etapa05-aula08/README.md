@@ -1,6 +1,9 @@
 # Aula 8 — A régua, o detector treinado e o rastreamento; os parâmetros no arquivo
 
-**Segunda, 07/12/2026 · Zoom · 1h30 · Etapa 5 · turma live · última aula antes da entrega do TP2**
+**Segunda, 07/12/2026 · Zoom · 1h30 · Etapa 5 · turma live**
+
+!!! info "Os blocos 3 e 4 não couberam em 07/12 — e a entrega do TP2 passou para sexta, 18/12"
+    Na aula foram dados os blocos 1 e 2 (a régua e o detector treinado). O rastreador (bloco 3) e os parâmetros no grafo (bloco 4) foram dados na **[Aula 9](../etapa06-aula09/index.md)**, em 14/12. Esta página continua sendo a referência dos quatro blocos, com todos os comandos.
 
 [:material-file-pdf-box: Slides da Aula 8 (PDF)](apresentacao-aula08.pdf){ .md-button .md-button--primary }
 [:material-clipboard-check: Tarefa: o rastreamento do seu projeto](../../tutoriais/tarefa-aula08-rastreamento-parametros.md){ .md-button }
@@ -316,7 +319,7 @@ ros2 run ex04_acoes servidor_varredura
 ros2 action send_goal /varrer_cena pb_interfaces/action/VarrerCena "{duracao_s: 4.0, classe_alvo: 'pessoa', minimo_para_parar: 0}"
 ```
 
-**Tem de aparecer:** `Goal accepted`, e quatro segundos depois `total_visto: 7` (ou perto disso), `quadros_analisados: 20`, `resumo: varredura completa de 4.0s` e `Goal finished with status: SUCCEEDED`.
+**Tem de aparecer:** `Goal accepted`, e quatro segundos depois `total_visto: 7` (ou perto disso), `quadros_analisados: 40` (o nó ficou a 10 Hz desde o bloco anterior: dez mensagens por segundo, durante quatro segundos; a 5 Hz seriam 20 — o parâmetro trocado ao vivo mudou o que a ação viu), `resumo: varredura completa de 4.0s` e `Goal finished with status: SUCCEEDED`.
 
 O servidor de duas semanas atrás não sabe que a percepção trocou: assina o mesmo tópico, lê a mesma mensagem — e conta pessoas. **Foi para isto que a mensagem veio antes do detector: o miolo troca, o contrato fica.** Depois: `Ctrl+C` nos Terminais A e C.
 
@@ -334,7 +337,7 @@ Os passos 2 a 5 são a [tarefa desta aula](../../tutoriais/tarefa-aula08-rastrea
 
 **O URDF.** Links, juntas, a câmera e os sensores — coerente com o seu robô, sem enfeite. O exemplo `ex06-urdf` traz um robô mínimo com câmera, e o tutorial [URDF, TF e RViz2](../../tutoriais/urdf-tf-rviz2.md) faz os três passos, com a instalação: **validar** (`check_urdf`), **ver** (RViz2) e **ler a árvore de TF**. Adaptar é trocar medidas e posições.
 
-**A entrega.** No **Moodle**, a entrega oficial: o PDF do relatório, o ZIP do código e os links. No **GitHub**, complementar e obrigatório: `main`, a branch de entrega e a tag. As evidências numa pasta só; o vídeo, de até cinco minutos. As datas e o roteiro estão em [TP2 — o que se entrega](../../recursos/tp2.md#o-que-se-entrega-em-1112).
+**A entrega.** No **Moodle**, a entrega oficial: o PDF do relatório, o ZIP do código e os links. No **GitHub**, complementar e obrigatório: `main`, a branch de entrega e a tag. As evidências numa pasta só; o vídeo, de até cinco minutos. As datas e o roteiro estão em [TP2 — o que se entrega](../../recursos/tp2.md#o-que-se-entrega).
 
 !!! tip "Não vai dar tempo de tudo?"
     A regra é a do TP1: entregue o que **funciona**, e **declare** o que não funciona — e por quê. Um relatório honesto sobre metade vale mais que um silêncio sobre o todo.
@@ -391,4 +394,4 @@ Travou, e nada aqui bate? **Infnet.Online**, com três coisas: o comando exato, 
 
 ## Próximo encontro: Aula 9, segunda 14/12
 
-**O robô sai do lugar.** Um mundo simulado, a odometria que erra, e o mapa que corrige. Antes disso: a entrega do TP2, na sexta, 11/12, no Moodle. Boa entrega.
+**Depois do recesso, o robô sai do lugar.** Um mundo simulado, a odometria que erra, e o mapa que corrige. Antes disso: a [Aula 9](../etapa06-aula09/index.md) (14/12), com o rastreador e os parâmetros, e a entrega do TP2, na sexta, 18/12, no Moodle.

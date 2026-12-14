@@ -1,7 +1,7 @@
 # Gates de cada TP — o mapa de checkpoints da implementação
 
 !!! warning "Datas: o TP1 e o TP2 já estão na versão da turma live; TP3 em diante ainda são as datas da presencial"
-    Os blocos do **TP1** (entrega **13/11**, lido em 26/10) e do **TP2** (entrega **11/12**, lido em 23/11) têm as datas desta turma. Os blocos do TP3 ao TP5 ainda trazem as datas da turma presencial 2026.2; a versão da turma live (TP3 12/02, TP4 12/03, TP5 19/03, final 26/03) sai com cada enunciado. Os *conteúdos* dos gates não mudam. As datas dos gates são **referência para você se localizar**: o único prazo formal de cada TP é a entrega no Moodle.
+    Os blocos do **TP1** (entrega **13/11**, lido em 26/10) e do **TP2** (entrega **18/12**, adiada de 11/12; lido em 23/11) têm as datas desta turma. Os blocos do TP3 ao TP5 ainda trazem as datas da turma presencial 2026.2; a versão da turma live (TP3 12/02, TP4 12/03, TP5 19/03, final 26/03) sai com cada enunciado. Os *conteúdos* dos gates não mudam. As datas dos gates são **referência para você se localizar**: o único prazo formal de cada TP é a entrega no Moodle.
 
 Um **gate** é um ponto de controle: um estado do projeto que ou **é verdade** ou **não é**, verificável por um comando e provado por um artefato no repositório. Não é uma etapa de cronograma ("estudar SLAM"), não é uma intenção ("começar o mapa"). É uma porta: você passou, ou você ainda não passou.
 
@@ -51,7 +51,7 @@ Um `[!]` não é vergonha nem perda de nota — é informação. O que custa not
 
 ## TP2 — Interfaces Próprias, Ações e Parametrização
 
-**Entrega: sexta, 11/12/2026** · Etapas 3–5 · leitura em aula em 23/11 · o TP em que o projeto deixa de usar só mensagens prontas e passa a **falar a própria língua**. Enunciado, checklist de verificação e calendário: [TP2](tp2.md).
+**Entrega: sexta, 18/12/2026** (adiada de 11/12) · Etapas 3–5 · leitura em aula em 23/11 · o TP em que o projeto deixa de usar só mensagens prontas e passa a **falar a própria língua**. Enunciado, checklist de verificação e calendário: [TP2](tp2.md).
 
 | Gate | O que tem de estar verdadeiro | Como provar | Evidência no repo | Quando |
 |---|---|---|---|---|
@@ -59,9 +59,9 @@ Um `[!]` não é vergonha nem perda de nota — é informação. O que custa not
 | **G2.1** | `.msg` e `.srv` do **domínio** definidos e visíveis no ambiente; `/vision/status` migrado para o tipo novo | `ros2 interface show` da sua mensagem; `ros2 service type /vision/status` | `docs/evidencias/tp2/interface.txt` | dom 22/11 |
 | **G2.2** | Ação definida, e servidor respondendo do objetivo ao resultado | `ros2 action list -t` e `ros2 action send_goal ...` completando | `docs/evidencias/tp2/acao-projeto.txt` e `acao-servidor.txt` | qua 02/12 |
 | **G2.3** | Ação com **feedback periódico** e **cancelamento** funcionando de verdade | `ros2 action send_goal ... --feedback`, e o cancelamento com `Ctrl+C` no **seu cliente**, com o log do servidor tratando o pedido | `docs/evidencias/tp2/acao-servidor.txt` + captura de servidor e cliente juntos | dom 06/12 |
-| **G2.4** | Detecção e rastreamento (YOLO ou equivalente) sobre o seu objeto, com filtro de suavização, trilha e **métrica declarada** (ex.: % de quadros com o alvo mantido) | script ou nó que imprime a métrica sobre um vídeo fixo | `docs/evidencias/tp2/metrica-tracking.md` | qua 09/12 |
-| **G2.5** | Parametrização em YAML, com troca ao vivo, e URDF carregando no RViz2 com TF coerente | `ros2 param set` com efeito visível; o modelo no RViz2 | `config/*.yaml`, `urdf/*.urdf`, print do RViz2 | qua 09/12 |
-| **G2.6** | **Entrega**: relatório, branch `entrega-tp2`, tag `tp2`, Moodle | `git ls-remote --tags origin` mostra `tp2` | tag + postagem no Moodle | **sex 11/12** |
+| **G2.4** | Detecção e rastreamento (YOLO ou equivalente) sobre o seu objeto, com filtro de suavização, trilha e **métrica declarada** (ex.: % de quadros com o alvo mantido) | script ou nó que imprime a métrica sobre um vídeo fixo | `docs/evidencias/tp2/metrica-tracking.md` | qua 16/12 |
+| **G2.5** | Parametrização em YAML, com troca ao vivo, e URDF carregando no RViz2 com TF coerente | `ros2 param set` com efeito visível; o modelo no RViz2 | `config/*.yaml`, `urdf/*.urdf`, print do RViz2 | qua 16/12 |
+| **G2.6** | **Entrega**: relatório, branch `entrega-tp2`, tag `tp2`, Moodle | `git ls-remote --tags origin` mostra `tp2` | tag + postagem no Moodle | **sex 18/12** |
 
 **Armadilha clássica do TP2:** implementar a Action como um "publisher com nome bonito". Se o seu servidor não consegue ser cancelado no meio, o G2.3 não passou: um servidor que não cancela é um serviço lento com mais código.
 

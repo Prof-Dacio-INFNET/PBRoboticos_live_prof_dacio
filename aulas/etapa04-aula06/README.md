@@ -60,7 +60,7 @@ Os gates e as datas são **referência para consulta** — estão na página [TP
 | O cliente, em quatro momentos | passo 4 | servidor e cliente juntos, com captura de tela |
 | Copiar para o seu pacote; testar sem a câmera | passos 1 e 2 | servidor respondendo · **qua 02/12** |
 | O período do laço | desafio | opcional |
-| A leitura do TP2 | [página do TP2](../../recursos/tp2.md) | entrega do TP2: **sex 11/12** |
+| A leitura do TP2 | [página do TP2](../../recursos/tp2.md) | entrega do TP2: **sex 18/12** (adiada de 11/12) |
 
 ## Pegar o material
 

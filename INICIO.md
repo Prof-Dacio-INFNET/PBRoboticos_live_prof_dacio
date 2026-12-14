@@ -59,22 +59,25 @@ Aulas às **segundas-feiras à noite, pelo Zoom** (1h30, gravadas) · Prof. Dác
 
 ## Aula mais recente
 
-**Aula 8 — segunda, 07/12/2026 — A régua, o detector treinado e o rastreamento; os parâmetros no arquivo** <span class="pb-tag next">atual</span>
+**Aula 9 — segunda, 14/12/2026 — O rastreador e os parâmetros; e o TP2 que aterrissa** <span class="pb-tag next">atual</span>
 
-A última aula antes da entrega do TP2. Abriu com **a régua** (o bloco que não coube na Aula 7): três detectores por cor medidos sobre o mesmo vídeo. Depois, um **detector treinado** (YOLOv4-tiny, pelo OpenCV que já está instalado) e um **rastreador** com filtro de Kalman, postos na mesma régua — o filtro dobra a taxa de alvo mantido, e cobra em falso positivo. Por fim, o mesmo código dentro de um **nó**: a mensagem das Aulas 4 e 5, os parâmetros num YAML, e um deles trocado com o nó no ar.
+A última aula antes do recesso. Fechou os dois blocos que não couberam na Aula 8: o **rastreador** (o filtro que sustenta o alvo quando o detector falha — e o que ele cobra por isso) e os **parâmetros no arquivo**, trocados com o nó no ar. Depois, o caminho do exemplo até o **seu** pacote, o que falta para entregar, e as dúvidas da turma.
 
-[Conteúdo e slides da Aula 8](aulas/etapa05-aula08/index.md){ .md-button .md-button--primary }
-[Tarefa da Aula 8](tutoriais/tarefa-aula08-rastreamento-parametros.md){ .md-button }
+[Conteúdo e slides da Aula 9](aulas/etapa06-aula09/index.md){ .md-button .md-button--primary }
+[Tarefa (a da Aula 8)](tutoriais/tarefa-aula08-rastreamento-parametros.md){ .md-button }
 [TP2 — enunciado, checklist e gates](recursos/tp2.md){ .md-button }
 
-!!! tip "TP2: entrega na sexta, 11/12, no Moodle"
-    A página [TP2 — enunciado, checklist e gates](recursos/tp2.md) traz o que se entrega, o checklist de verificação e o calendário desta turma. **Não vai dar tempo de tudo?** Entregue o que funciona, e declare o que não funciona — e por quê.
+!!! warning "TP2: a entrega foi adiada para sexta, 18/12, no Moodle"
+    Era 11/12. A página [TP2 — enunciado, checklist e gates](recursos/tp2.md) está com o calendário novo. **Não vai dar tempo de tudo?** Entregue o que funciona, e declare o que não funciona — e por quê.
 
-!!! note "Tarefa da semana: o rastreamento do seu projeto (fecha com a entrega)"
+!!! note "Tarefa: o rastreamento do seu projeto (fecha com a entrega)"
     [Tarefa da Aula 8](tutoriais/tarefa-aula08-rastreamento-parametros.md): o detector e o rastreador sobre o **seu** objeto, medidos sem e com o filtro; o nó do seu pacote com os parâmetros num YAML, e um deles trocado ao vivo; e o URDF, pelo tutorial [URDF, TF e RViz2](tutoriais/urdf-tf-rviz2.md).
 
 !!! note "Antes dela, na ordem: o que ainda estiver aberto"
-    [Tarefa da Aula 4](tutoriais/tarefa-aula04-interfaces.md) (o pacote de interfaces) → [tarefa da Aula 5](tutoriais/tarefa-aula05-acoes.md) (o arquivo da ação) → [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md) (o servidor e o cliente, cancelando). A Aula 7 revisou esse caminho com a turma: [página da Aula 7](aulas/etapa05-aula07/index.md).
+    [Tarefa da Aula 4](tutoriais/tarefa-aula04-interfaces.md) (o pacote de interfaces) → [tarefa da Aula 5](tutoriais/tarefa-aula05-acoes.md) (o arquivo da ação) → [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md) (o servidor e o cliente, cancelando).
+
+!!! info "Recesso: de 21/12 a 24/01"
+    A próxima aula é na segunda, **25/01/2027**: o robô sai do lugar — o mundo, a deriva e o mapa que corrige —, com a leitura do TP3.
 
 !!! warning "TP1: entregou, ou não entregou?"
     A devolutiva do TP1 sai pelo Moodle. Quem não entregou, ou entregou pela metade, escreve no **Infnet.Online** com o que existe: o TP2 é construído em cima do TP1, e o caminho se combina por lá.
@@ -86,7 +89,7 @@ Todas as entregas são no **Moodle**, na sexta-feira indicada, com o repositóri
 | Entrega | Data | Tema |
 |---|---|---|
 | **TP1** | sexta, 13/11/2026 | ambiente, comunicação básica e pipeline inicial de visão |
-| **TP2** | sexta, 11/12/2026 | interfaces próprias, ações e parametrização |
+| **TP2** | sexta, 18/12/2026 (adiada de 11/12) | interfaces próprias, ações e parametrização |
 | **TP3** | sexta, 12/02/2027 | integração, mapeamento (SLAM) e percepção avançada |
 | **TP4** | sexta, 12/03/2027 | navegação autônoma, registro e percepção veicular |
 | **TP5** | sexta, 19/03/2027 | manipulação, aprendizado e validação |

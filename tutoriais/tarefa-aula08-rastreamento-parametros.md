@@ -3,14 +3,17 @@ titulo: "Tarefa da Aula 8 — o detector e o rastreador no seu projeto, medidos;
 aula: 8
 etapa: 5
 data_aula: 2026-12-07
-prazo: 2026-12-11
+prazo: 2026-12-18
 obrigatoria: true
 vira_no_tp: "TP2 — rastreamento, métrica, parâmetros dinâmicos e URDF"
 ---
 
 # Tarefa da Aula 8 — o detector e o rastreador no seu projeto, medidos; os parâmetros no arquivo
 
-**Publicada em 07/12/2026 · é a última tarefa do TP2: fecha junto com a entrega, sexta 11/12, 23h59 · push na `dev`**
+**Publicada em 07/12/2026 · é a última tarefa do TP2: fecha junto com a entrega, sexta 18/12, 23h59 (adiada de 11/12) · push na `dev`**
+
+!!! info "O rastreador e os parâmetros foram demonstrados na Aula 9 (14/12)"
+    Os dois blocos não couberam na Aula 8. A [página da Aula 9](../aulas/etapa06-aula09/index.md) traz o roteiro do que foi mostrado; os comandos continuam na [página da Aula 8](../aulas/etapa05-aula08/index.md), blocos 3 e 4. Esta tarefa não mudou.
 
 !!! danger "Antes: o seu pacote de interfaces"
     O nó desta tarefa publica a **sua** mensagem de detecção. Sem a [tarefa da Aula 4](tarefa-aula04-interfaces.md) (o pacote de interfaces, com a mensagem), não há o que publicar. Esta tarefa **não** depende do servidor da ação: se a [tarefa da Aula 6](tarefa-aula06-servidor-acao.md) ainda não fechou, faça-a primeiro — ela vem antes na ordem do que falta —, mas uma não trava a outra.
@@ -270,7 +273,7 @@ git push origin dev
 
 **Tem de aparecer, na ordem:** `0` (nenhum `ESCREVA AQUI` sobrando); `2` (duas trocas aceitas); `1` (uma recusada); `1` ou mais (a sua mensagem tem detecções); a pasta com `metrica-tracking.md`, `rastreamento.png`, `rastreamento-topico.txt` e `parametros.txt`, ao lado das evidências das tarefas anteriores (e do `frames.pdf` e do `urdf-rviz.png`, se o passo 6 já foi feito); `0` (nenhum vídeo gerado indo para o repositório); o commit e o push.
 
-Se isso apareceu, a tarefa terminou — e o que falta é a **entrega**: o relatório, o vídeo, a branch `entrega-tp2` e a tag `tp2`. O roteiro está em [O que se entrega em 11/12](../recursos/tp2.md#o-que-se-entrega-em-1112), e o caminho do Git é o do [checklist de entrega](checklist-entrega-tp1.md), trocando `tp1` por `tp2`.
+Se isso apareceu, a tarefa terminou — e o que falta é a **entrega**: o relatório, o vídeo, a branch `entrega-tp2` e a tag `tp2`. O roteiro está em [O que se entrega](../recursos/tp2.md#o-que-se-entrega), e o caminho do Git é o do [checklist de entrega](checklist-entrega-tp1.md), trocando `tp1` por `tp2`.
 
 ## Desafio (opcional): por quanto tempo acreditar?
 

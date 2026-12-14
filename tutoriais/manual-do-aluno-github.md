@@ -115,7 +115,7 @@ git checkout dev                                            # 4) volte a trabalh
 | TP | Branch / Tag | Prazo (sexta, 23h59) — turma live |
 |---|---|---|
 | TP1 | `entrega-tp1` / `tp1` | **13/11** |
-| TP2 | `entrega-tp2` / `tp2` | **11/12** |
+| TP2 | `entrega-tp2` / `tp2` | **18/12** |
 | TP3 | `entrega-tp3` / `tp3` | **12/02** (2027) |
 | TP4 | `entrega-tp4` / `tp4` | **12/03** (2027) |
 | TP5 | `entrega-tp5` / `tp5` | **19/03** (2027) |
