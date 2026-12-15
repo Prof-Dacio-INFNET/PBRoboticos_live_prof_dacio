@@ -161,12 +161,14 @@ O RViz2 é bonito e é o pior lugar para depurar, porque ele esconde a diferenç
     Deixe o `ros2 launch` rodando numa aba e rode estes comandos em outra.
 
 ```bash
-# a arvore inteira, em PDF (gera frames.pdf no diretorio atual)
-ros2 run tf2_tools view_frames
+# a arvore inteira, em PDF (gera frames.pdf e frames.gv no diretorio atual)
+ros2 run tf2_tools view_frames -o frames
 
 # a transformacao entre dois frames, ao vivo
 ros2 run tf2_ros tf2_echo base_link camera_link
 ```
+
+O `-o frames` dá o nome aos arquivos. Sem ele, o `view_frames` do ROS 2 Humble grava `frames_<data>_<hora>.pdf` — o conteúdo é o mesmo, mas o nome muda a cada execução.
 
 O `tf2_echo` imprime translação e rotação a cada segundo. **É essa a resposta para "a que distância da roda"** — e repare que ela existe mesmo sem câmera nenhuma ligada, porque vem da descrição, não do sensor.
 
@@ -310,7 +312,7 @@ Traduzido em comandos, é isto:
 ```bash
 ros2 param dump /<seu_no>                     # a metade YAML
 ros2 launch <seu_pacote> ver_robo.launch.py   # a metade URDF
-ros2 run tf2_tools view_frames                # a prova de que a TF esta coerente
+ros2 run tf2_tools view_frames -o frames      # a prova de que a TF esta coerente
 ```
 
 E "TF coerente" tem um teste objetivo: `view_frames` produz **uma árvore só**, sem frames órfãos, com `base_footprint` na raiz e `base_link` logo abaixo. Duas árvores separadas significam que falta uma junta ligando as partes — e é o achado mais comum na correção.

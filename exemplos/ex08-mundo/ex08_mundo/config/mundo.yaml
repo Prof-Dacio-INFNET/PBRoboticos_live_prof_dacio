@@ -1,4 +1,4 @@
-# Curinga "/**": casa com qualquer namespace. Foi a licao da Aula 10, e vale
+# Curinga "/**": casa com qualquer namespace. E a licao do ex07-bringup, e vale
 # aqui tambem -- no dia em que voce empurrar este sistema para dentro de um
 # namespace, este arquivo continua chegando.
 /**:

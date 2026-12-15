@@ -150,7 +150,7 @@ Ele não erra um pouco em todo lugar: **funciona perfeitamente até entrar uma m
 
 A segunda leitura: o `hsv_adaptativo` acha o alvo em 100% dos quadros — **e inventa mais**: o falso positivo sobe de 6,7% para 10,0%. Um detector mais sensível enxerga mais, inclusive o que não existe. Onde ficar nesse par é decisão de projeto, e não de programação.
 
-Na [Aula 8](../etapa05-aula08/index.md) o detector treinado entra **nesta** régua: o mesmo vídeo, a mesma regra, um número comparável. Quem quiser ler adiante: a [página herdada da turma presencial](../etapa05-aula09/index.md) cobre o mesmo banco de provas com mais detalhe.
+Na [Aula 8](../etapa05-aula08/index.md) o detector treinado entra **nesta** régua: o mesmo vídeo, a mesma regra, um número comparável.
 
 ## A tarefa da semana
 

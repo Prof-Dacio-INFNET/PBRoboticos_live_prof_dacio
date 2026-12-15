@@ -3,12 +3,12 @@
 !!! warning "Este exemplo mudou de nome em 30/11"
     Até 30/11 ele se chamava `aula10-bringup` (pacote ROS `aula10_bringup`, agora `ex07_bringup`). O conteúdo é o mesmo. Se você já tinha copiado ou compilado com o nome antigo, veja [a tabela de nomes e o que fazer](../../recursos/nomes-dos-exemplos.md) — nada do que você fez se perde.
 
-Este pacote é o ensaio do **G3.0** do TP3 (`bringup.launch.py` subindo o sistema
-todo) e a ferramenta que fecha o **G2.5** do TP2 (parametrização em YAML que
-realmente chega ao nó).
+**Usado na Aula 10.** Este pacote é o ensaio do primeiro passo do TP3 — um `bringup.launch.py`
+subindo o sistema todo — e a ferramenta que confere se a parametrização em YAML
+realmente chega ao nó.
 
 Ele sobe um sistema pequeno mas completo — dois nós próprios, o modelo do robô
-da Aula 9 e um arquivo de parâmetros — e **não precisa de câmera nem de
+(o `meu_robo_description`, do exemplo `ex06-urdf`) e um arquivo de parâmetros — e **não precisa de câmera nem de
 hardware**.
 
 ## Baixar
@@ -19,9 +19,9 @@ export PB_USER=seu-usuario-github          # ← troque pelo seu usuário do Git
 export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 
-cd /tmp && rm -rf pb-aula10 && \
-  git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git pb-aula10 && \
-  cp -r pb-aula10/exemplos/ex07-bringup/ex07_bringup "$PB_WS/src/" && \
+cd /tmp && rm -rf PBRoboticos_live_prof_dacio && \
+  git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git && \
+  cp -r PBRoboticos_live_prof_dacio/exemplos/ex07-bringup/ex07_bringup "$PB_WS/src/" && \
   cd "$PB_WS" && colcon build --packages-select ex07_bringup && \
   source install/setup.bash
 ```
@@ -29,7 +29,7 @@ cd /tmp && rm -rf pb-aula10 && \
 O `conferir-params.py` roda solto, sem compilar nada:
 
 ```bash
-python3 /tmp/pb-aula10/exemplos/ex07-bringup/conferir-params.py --help
+python3 /tmp/PBRoboticos_live_prof_dacio/exemplos/ex07-bringup/conferir-params.py --help
 ```
 
 ## Rodar
@@ -38,7 +38,7 @@ python3 /tmp/pb-aula10/exemplos/ex07-bringup/conferir-params.py --help
 ros2 launch ex07_bringup bringup.launch.py
 ```
 
-Se você ainda não compilou o `meu_robo_description` da Aula 9, suba sem o modelo:
+Se você ainda não compilou o `meu_robo_description` (exemplo `ex06-urdf`), suba sem o modelo:
 
 ```bash
 ros2 launch ex07_bringup bringup.launch.py modelo:=false
@@ -55,6 +55,8 @@ ros2 launch ex07_bringup bringup.launch.py modelo:=false
 | `ex07_bringup/detector.py` | publica achados sintéticos; imprime os parâmetros que recebeu |
 | `ex07_bringup/supervisor.py` | mede a taxa recebida e diz se o sistema está vivo |
 | `conferir-params.py` | confere o YAML contra os nomes reais dos nós, sem ROS 2 |
+| `modelo-bringup.launch.py` | o esqueleto do launch do **seu** projeto: os seus nós, e o mundo incluído |
+| `registrar-launch.py` | ajusta o `setup.py` de um pacote para instalar `launch/` e `config/` |
 
 ## As três verificações
 
@@ -67,7 +69,7 @@ ros2 node list                                             # 2. quem realmente s
 ros2 param dump /percepcao/detector                        # 3. com que valores
 ```
 
-A terceira é a que quase ninguém faz, e é a que pega o erro desta aula.
+A terceira é a que quase ninguém faz, e é a que pega o erro a seguir.
 
 ## O exercício: o YAML que ninguém lê
 
@@ -104,6 +106,41 @@ As duas curas são trocar a chave por `/percepcao/detector:` ou usar `/**:`.
 Prefira o curinga: ele sobrevive à mudança de namespace, e mudar namespace é
 exatamente o que você vai fazer quando o sistema crescer.
 
+## O launch do seu projeto
+
+O `modelo-bringup.launch.py` é o ponto de partida do `bringup.launch.py` do **seu** pacote. Ele
+tem duas partes: uma lista com os **seus** nós, e um `IncludeLaunchDescription` que traz o
+mundo do [`ex08-mundo`](../ex08-mundo/index.md) — o subsistema que você troca por um
+simulador mais tarde, sem mexer no resto.
+
+```python
+NOS = [
+    ('rastreador', True),        # (executável, recebe o YAML?)
+    ('servidor_acao', False),
+]
+```
+
+O passo a passo — copiar, ajustar a lista, compilar, subir e provar — é a
+[tarefa da Aula 10](../../tutoriais/tarefa-aula10-bringup-mundo-tf.md).
+
+Um launch só é encontrado pelo `ros2 launch <pacote> <arquivo>` se o `setup.py` do pacote
+**instalar** a pasta `launch/`. O `registrar-launch.py` faz esse ajuste, guardando o original
+em `setup.py.antes`. Se o seu `setup.py` tiver um formato que ele não reconhece, o ajuste à
+mão são dois `import` no topo e duas linhas dentro de `data_files`:
+
+```python
+import os
+from glob import glob
+# ... e, dentro de data_files=[ ... ], depois da linha do package.xml:
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
+        (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
+```
+
+Um detalhe que o modelo já resolve, e que vale conhecer: **argumento de launch é global**.
+O launch do mundo tem um argumento chamado `params`; se o seu bringup declarasse outro
+`params`, os dois virariam um só, e um dos YAML deixaria de chegar — sem erro. Por isso o
+argumento do modelo se chama `config`.
+
 ## Sobre ordem: nada espera nada
 
 Repare na subida. O `supervisor` quase sempre nasce antes do `detector` e passa
@@ -122,7 +159,7 @@ de ordem de subida, quase sempre precisa de um nó mais tolerante.
 | Sintoma | Causa provável |
 |---|---|
 | `Package 'ex07_bringup' not found` | terminal sem `source install/setup.bash` |
-| `package 'meu_robo_description' not found` | suba com `modelo:=false`, ou compile o pacote da Aula 9 |
+| `package 'meu_robo_description' not found` | suba com `modelo:=false`, ou compile o `meu_robo_description` (exemplo `ex06-urdf`) |
 | o YAML não muda nada | a chave não casa com o nome do nó — rode o `conferir-params.py` |
 | `ros2 param get` diz `Node not found` | nome errado; use o que o `ros2 node list` imprime |
 | supervisor só reclama, nunca recebe | o detector morreu; olhe o log dele, ou `ros2 topic list` |

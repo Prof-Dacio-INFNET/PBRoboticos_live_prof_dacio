@@ -16,10 +16,10 @@ O bloco tem dez etapas de conteúdo distribuídas em dois trimestres (**26T4**, 
 | [Aula 6](etapa04-aula06/index.md) | 23/11/2026 | 4 | O servidor da ação, por dentro · **leitura do TP2** · [guia de estudo](../tutoriais/estudo-aula06-servidor-acao.md) · sem encontro ao vivo: revisada na Aula 7 | <span class="pb-tag ok">material publicado</span> |
 | [Aula 7](etapa05-aula07/index.md) | 30/11/2026 | 5 | **A Aula 6, revisada com a turma** · leitura do TP2 (a régua ficou para a Aula 8) | <span class="pb-tag ok">dada</span> |
 | [Aula 8](etapa05-aula08/index.md) | 07/12/2026 | 5 | **A régua e o detector treinado** (o rastreador e os parâmetros ficaram para a Aula 9) · [tarefa](../tutoriais/tarefa-aula08-rastreamento-parametros.md) | <span class="pb-tag ok">dada</span> |
-| [Aula 9](etapa06-aula09/index.md) | 14/12/2026 | 6 | **O rastreador e os parâmetros** · o caminho da tarefa · dúvidas da entrega (entrega do TP2 sexta **18/12**, adiada) | <span class="pb-tag next">atual</span> |
-| — | recesso | — | 21/12/2026 a 24/01/2027 | |
-| Aula 10 | 25/01/2027 | 6 | O mundo, a deriva e o mapa que corrige · **leitura do TP3** | planejada |
-| Aula 11 | 01/02/2027 | 7 | Integração e Gazebo (entrega do TP3 sexta 12/02) | planejada |
+| [Aula 9](etapa06-aula09/index.md) | 14/12/2026 | 6 | **O rastreador e os parâmetros** · o caminho da tarefa · dúvidas da entrega (entrega do TP2 sexta **18/12**, adiada) | <span class="pb-tag ok">dada</span> |
+| — | recesso | — | 21/12/2026 a 24/01/2027 · [roteiro do recesso](../tutoriais/roteiro-recesso.md): revisar e adiantar, **opcional** | <span class="pb-tag ok">roteiro publicado</span> |
+| [Aula 10](etapa06-aula10/index.md) | 25/01/2027 | 6 | **Um comando sobe tudo** · o mundo, a árvore de TF e a deriva · **leitura do TP3** · [tarefa](../tutoriais/tarefa-aula10-bringup-mundo-tf.md) | <span class="pb-tag next">próxima</span> |
+| Aula 11 | 01/02/2027 | 7 | O mapa: SLAM Toolbox, a correção publicada (entrega do TP3 sexta 12/02) | planejada |
 | — | 08/02/2027 | 7 | **Feriado (Carnaval).** Tarefa guiada | planejada |
 | Aula 12 | 15/02/2027 | 8 | Nav2 | planejada |
 | Aula 13 | 22/02/2027 | 8 | Percepção veicular · **leitura do TP4** | planejada |

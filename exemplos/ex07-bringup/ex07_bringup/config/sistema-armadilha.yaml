@@ -1,4 +1,4 @@
-# ARQUIVO DEFEITUOSO DE PROPOSITO -- ele e' o exercicio da Aula 10.
+# ARQUIVO DEFEITUOSO DE PROPOSITO -- ele e' o exercicio deste exemplo.
 #
 # A chave "detector:" significa o no "/detector", na raiz. Mas o bringup empurra
 # o no para "/percepcao/detector". Os nomes nao casam, e o ROS 2 NAO RECLAMA:

@@ -3,7 +3,7 @@
 <package format="3">
   <name>ex08_mundo</name>
   <version>0.1.0</version>
-  <description>Mundo minimo sem Gazebo: /scan, /odom e a arvore map-odom-base_link -- Aula 11, Etapa 6.</description>
+  <description>Mundo minimo sem Gazebo: /scan, /odom e a arvore map-odom-base_link.</description>
   <maintainer email="dacioms@gmail.com">Dacio Moreira de Souza</maintainer>
   <license>MIT</license>
 

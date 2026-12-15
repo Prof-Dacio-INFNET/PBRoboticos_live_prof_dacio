@@ -1,4 +1,4 @@
-# Configuracao do RViz2 para o mundo minimo da Aula 11.
+# Configuracao do RViz2 para o mundo minimo (ex08-mundo).
 #
 # Sem este arquivo o rviz2 abre com Grid e mais nada -- a janela fica vazia e
 # parece defeito, mas e' so' ausencia de displays. E' por isso que o launch

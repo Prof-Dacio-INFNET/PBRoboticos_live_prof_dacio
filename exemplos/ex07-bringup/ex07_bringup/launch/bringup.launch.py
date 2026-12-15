@@ -12,7 +12,7 @@ Tres coisas que este arquivo demonstra, e que voce vai precisar no TP3:
   parametrizar params: vem de fora, entao o MESMO launch sobe o sistema de
                teste e o de bancada. Launch com caminho fixo nao se reaproveita.
   condicionar  IfCondition liga e desliga pedacos. Aqui, o modelo do robo, que
-               depende do pacote da Aula 9 estar compilado.
+               depende do meu_robo_description estar compilado.
 
 E uma que ele NAO faz, de proposito: ordenar. Ver o comentario no fim.
 """
@@ -36,7 +36,7 @@ def generate_launch_description():
     ns = LaunchConfiguration('ns')
     modelo = LaunchConfiguration('modelo')
 
-    # O URDF vem do pacote da Aula 9. Procurar o share de OUTRO pacote e' o
+    # O URDF vem do meu_robo_description (ex06-urdf). Procurar o share de OUTRO pacote e' o
     # padrao: nunca escreva /home/voce/ros2_ws/... dentro de um launch.
     try:
         desc = get_package_share_directory('meu_robo_description')

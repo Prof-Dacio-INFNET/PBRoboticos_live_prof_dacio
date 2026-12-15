@@ -4,7 +4,7 @@
 ```bash
 sudo apt install ros-humble-slam-toolbox
 ros2 launch slam_toolbox online_async_launch.py     # constrói o mapa; veja no RViz2
-ros2 run tf2_tools view_frames                       # confira map→odom→base_link
+ros2 run tf2_tools view_frames -o frames             # confira map→odom→base_link
 ```
 
 ## Nav2 (navegação autônoma 2D)

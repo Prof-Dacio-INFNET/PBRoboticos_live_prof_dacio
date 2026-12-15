@@ -3,7 +3,7 @@
 <package format="3">
   <name>ex07_bringup</name>
   <version>0.1.0</version>
-  <description>Um comando sobe o sistema inteiro: launch, parametros em YAML e verificacao -- Aula 10, Etapa 5.</description>
+  <description>Um comando sobe o sistema inteiro: launch, parametros em YAML e verificacao.</description>
   <maintainer email="dacioms@gmail.com">Dacio Moreira de Souza</maintainer>
   <license>MIT</license>
 

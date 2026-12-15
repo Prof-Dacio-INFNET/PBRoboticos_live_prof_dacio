@@ -1,6 +1,6 @@
 """A logica do robo, sem ROS 2 nenhum.
 
-Mesma ideia do contrato do detector da Aula 10: o miolo nao precisa saber em que
+Mesma ideia do rastreio.py do ex09-rastreamento: o miolo nao precisa saber em que
 sistema esta rodando. Aqui isso paga duas vezes -- o `simular.py` roda esta
 logica sem instalar nada, e os nos ROS 2 rodam a MESMA logica, entao o que voce
 depura offline e' o que vai para o robo.

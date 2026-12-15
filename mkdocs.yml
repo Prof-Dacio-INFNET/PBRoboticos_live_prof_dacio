@@ -122,9 +122,7 @@ nav:
       - "Aula 7 — A Aula 6, revisada; a régua antes do detector": aulas/etapa05-aula07/index.md
       - "Aula 8 — A régua, o detector treinado e o rastreamento": aulas/etapa05-aula08/index.md
       - "Aula 9 — O rastreador e os parâmetros; o TP2 que aterrissa": aulas/etapa06-aula09/index.md
-      - "Adiante (turma presencial) — Detecção treinada e métrica declarada": aulas/etapa05-aula09/index.md
-      - "Adiante (turma presencial) — Aterrissagem do TP2: o sistema sobe com um comando": aulas/etapa05-aula10/index.md
-      - "Adiante (turma presencial) — O mundo, a deriva e o mapa que corrige": aulas/etapa06-aula11/index.md
+      - "Aula 10 — Um comando sobe tudo; o mundo, a árvore de TF e a deriva": aulas/etapa06-aula10/index.md
 
   - Tutoriais:
       - tutoriais/index.md
@@ -146,6 +144,8 @@ nav:
       - "Guia de estudo — Aula 6: o servidor da ação": tutoriais/estudo-aula06-servidor-acao.md
       - "Tarefa da Aula 6 — o servidor da sua ação": tutoriais/tarefa-aula06-servidor-acao.md
       - "Tarefa da Aula 8 — rastreamento, métrica e parâmetros": tutoriais/tarefa-aula08-rastreamento-parametros.md
+      - "Roteiro do recesso — revisar e adiantar (opcional)": tutoriais/roteiro-recesso.md
+      - "Tarefa da Aula 10 — o projeto sobe com um comando": tutoriais/tarefa-aula10-bringup-mundo-tf.md
       - "URDF, TF e RViz2": tutoriais/urdf-tf-rviz2.md
       - "Gazebo para o TP3": tutoriais/gazebo-para-o-tp3.md
       - "Checklist de entrega do TP1": tutoriais/checklist-entrega-tp1.md
@@ -172,9 +172,9 @@ nav:
       - "ex03 — interfaces próprias (Aulas 4 e 5)": exemplos/ex03-interfaces/index.md
       - "ex04 — ações (Aulas 5 e 6)": exemplos/ex04-acoes/index.md
       - "ex05 — banco de provas de detectores (Aulas 7 e 8)": exemplos/ex05-banco-de-provas/index.md
-      - "ex06 — URDF e TF": exemplos/ex06-urdf/index.md
-      - "ex07 — bringup e parâmetros": exemplos/ex07-bringup/index.md
-      - "ex08 — mundo mínimo e deriva": exemplos/ex08-mundo/index.md
+      - "ex06 — URDF e TF (TP2)": exemplos/ex06-urdf/index.md
+      - "ex07 — bringup e parâmetros (Aula 10)": exemplos/ex07-bringup/index.md
+      - "ex08 — mundo mínimo e deriva (Aula 10)": exemplos/ex08-mundo/index.md
       - "ex09 — detector treinado e rastreador (Aula 8)": exemplos/ex09-rastreamento/index.md
       - "extra — demo com webcam": exemplos/extra-demo-visual/index.md
       - TP1: exemplos/tp1/index.md

@@ -3,7 +3,7 @@
 <package format="3">
   <name>meu_robo_description</name>
   <version>0.1.0</version>
-  <description>URDF minimo com camera, para aprender TF e RViz2 -- Aula 9, Etapa 5.</description>
+  <description>URDF minimo com camera, para aprender TF e RViz2.</description>
   <maintainer email="dacioms@gmail.com">Dacio Moreira de Souza</maintainer>
   <license>MIT</license>
 

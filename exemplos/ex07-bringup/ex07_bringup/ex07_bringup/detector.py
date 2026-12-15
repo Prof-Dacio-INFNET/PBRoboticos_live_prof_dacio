@@ -2,7 +2,7 @@
 
 O que ele tem de real sao os PARAMETROS. Este no existe para voce ver, com as
 proprias maos, quando o config/*.yaml chega no no e quando ele e ignorado em
-silencio -- que e a armadilha da Aula 10.
+silencio -- que e a armadilha deste exemplo.
 
     ros2 run ex07_bringup detector
     ros2 run ex07_bringup detector --ros-args -p taxa_hz:=5.0

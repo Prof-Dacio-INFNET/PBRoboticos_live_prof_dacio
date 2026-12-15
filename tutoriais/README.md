@@ -36,6 +36,8 @@ Todos os guias de setup **validam os pré-requisitos antes de instalar** e fixam
 | [A ação do seu projeto (29/11)](tarefa-aula05-acoes.md) · [guia de estudo](estudo-aula05-acoes.md) | Aula 5 | o arquivo `.action` do projeto |
 | [O servidor da sua ação (06/12)](tarefa-aula06-servidor-acao.md) · [guia de estudo](estudo-aula06-servidor-acao.md) | Aulas 6 e 7 | a ação central do TP2, com servidor, cliente e cancelamento |
 | [Rastreamento, métrica e parâmetros (com a entrega, 18/12)](tarefa-aula08-rastreamento-parametros.md) | Aulas 8 e 9 | o rastreamento com filtro e métrica, os parâmetros com troca ao vivo e o URDF: o fecho do TP2 |
+| [Roteiro do recesso — revisar e adiantar](roteiro-recesso.md) | recesso (21/12 a 24/01) | **opcional**: quatro sessões de revisão, e três que adiantam o começo do TP3 |
+| [O seu projeto sobe com um comando (31/01)](tarefa-aula10-bringup-mundo-tf.md) | Aula 10 | o launch do sistema inteiro, o cenário e a árvore de TF: a fundação do TP3 |
 
 ## Uma regra que economiza horas
 

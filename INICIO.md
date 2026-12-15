@@ -59,7 +59,7 @@ Aulas às **segundas-feiras à noite, pelo Zoom** (1h30, gravadas) · Prof. Dác
 
 ## Aula mais recente
 
-**Aula 9 — segunda, 14/12/2026 — O rastreador e os parâmetros; e o TP2 que aterrissa** <span class="pb-tag next">atual</span>
+**Aula 9 — segunda, 14/12/2026 — O rastreador e os parâmetros; e o TP2 que aterrissa** <span class="pb-tag ok">dada</span>
 
 A última aula antes do recesso. Fechou os dois blocos que não couberam na Aula 8: o **rastreador** (o filtro que sustenta o alvo quando o detector falha — e o que ele cobra por isso) e os **parâmetros no arquivo**, trocados com o nó no ar. Depois, o caminho do exemplo até o **seu** pacote, o que falta para entregar, e as dúvidas da turma.
 
@@ -70,14 +70,21 @@ A última aula antes do recesso. Fechou os dois blocos que não couberam na Aula
 !!! warning "TP2: a entrega foi adiada para sexta, 18/12, no Moodle"
     Era 11/12. A página [TP2 — enunciado, checklist e gates](recursos/tp2.md) está com o calendário novo. **Não vai dar tempo de tudo?** Entregue o que funciona, e declare o que não funciona — e por quê.
 
-!!! note "Tarefa: o rastreamento do seu projeto (fecha com a entrega)"
-    [Tarefa da Aula 8](tutoriais/tarefa-aula08-rastreamento-parametros.md): o detector e o rastreador sobre o **seu** objeto, medidos sem e com o filtro; o nó do seu pacote com os parâmetros num YAML, e um deles trocado ao vivo; e o URDF, pelo tutorial [URDF, TF e RViz2](tutoriais/urdf-tf-rviz2.md).
+## Recesso: de 21/12 a 24/01
 
-!!! note "Antes dela, na ordem: o que ainda estiver aberto"
-    [Tarefa da Aula 4](tutoriais/tarefa-aula04-interfaces.md) (o pacote de interfaces) → [tarefa da Aula 5](tutoriais/tarefa-aula05-acoes.md) (o arquivo da ação) → [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md) (o servidor e o cliente, cancelando).
+**[Roteiro do recesso](tutoriais/roteiro-recesso.md) — revisar o que foi, e adiantar o que vem.** <span class="pb-tag next">opcional</span>
 
-!!! info "Recesso: de 21/12 a 24/01"
-    A próxima aula é na segunda, **25/01/2027**: o robô sai do lugar — o mundo, a deriva e o mapa que corrige —, com a leitura do TP3.
+Nada nele é cobrado. São duas trilhas independentes: **revisar** (quatro sessões curtas, com perguntas e respostas, sobre tudo o que foi dado até aqui) e **adiantar** (três sessões que mostram o começo do TP3: um comando que sobe o sistema inteiro, um mundo que produz o dado dos sensores, e a árvore de TF). Quem fizer chega em 25/01 com metade do caminho andada; quem preferir descansar, descanse.
+
+[Roteiro do recesso](tutoriais/roteiro-recesso.md){ .md-button .md-button--primary }
+[Aula 10 (25/01), já publicada](aulas/etapa06-aula10/index.md){ .md-button }
+[Tarefa da Aula 10](tutoriais/tarefa-aula10-bringup-mundo-tf.md){ .md-button }
+
+!!! note "Na volta: Aula 10, segunda 25/01/2027"
+    O robô sai do lugar: um comando sobe tudo, o mundo, a árvore de TF e a deriva — com a leitura do TP3, cuja entrega é na sexta, 12/02/2027.
+
+!!! note "O TP2 ficou com alguma parte declarada?"
+    O TP3 é construído em cima do TP2. A ordem para fechar o que faltou: [tarefa da Aula 6](tutoriais/tarefa-aula06-servidor-acao.md) (o servidor da ação) → [tarefa da Aula 8](tutoriais/tarefa-aula08-rastreamento-parametros.md) (detector, rastreador e parâmetros) → [URDF, TF e RViz2](tutoriais/urdf-tf-rviz2.md).
 
 !!! warning "TP1: entregou, ou não entregou?"
     A devolutiva do TP1 sai pelo Moodle. Quem não entregou, ou entregou pela metade, escreve no **Infnet.Online** com o que existe: o TP2 é construído em cima do TP1, e o caminho se combina por lá.

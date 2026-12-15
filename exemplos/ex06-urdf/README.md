@@ -68,7 +68,7 @@ Os números mudam enquanto você arrasta. TF é uma função do tempo, e ver iss
 **2. Desenhe a árvore.**
 
 ```bash
-ros2 run tf2_tools view_frames     # gera frames.pdf
+ros2 run tf2_tools view_frames -o frames     # gera frames.pdf e frames.gv
 ```
 
 Uma árvore só, `base_footprint` na raiz, sem órfãos. **Duas árvores separadas** significam que falta uma junta ligando as partes — é o achado mais comum na correção do G2.5.

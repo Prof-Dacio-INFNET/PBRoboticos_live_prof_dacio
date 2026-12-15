@@ -126,4 +126,4 @@ Travou, e nada lá bate? **Infnet.Online**, com três coisas: o comando exato, a
 
 ## Próximo encontro: Aula 10, segunda 25/01/2027
 
-**Depois do recesso, o robô sai do lugar.** Um mundo simulado, a odometria que erra um pouco a cada metro, e o mapa que conserta o erro — com a leitura do TP3. Antes disso: a entrega do TP2, na sexta, 18/12, no Moodle. Boa entrega, e bom descanso.
+**Depois do recesso, o robô sai do lugar.** Um comando sobe o sistema inteiro, um mundo produz o dado dos sensores, e aparece o erro que não se cancela — com a leitura do TP3. A [página da Aula 10](../etapa06-aula10/index.md) já está no ar, e o [roteiro do recesso](../../tutoriais/roteiro-recesso.md) traz uma trilha de revisão e outra, opcional, para adiantar. Antes disso: a entrega do TP2, na sexta, 18/12, no Moodle. Boa entrega, e bom descanso.

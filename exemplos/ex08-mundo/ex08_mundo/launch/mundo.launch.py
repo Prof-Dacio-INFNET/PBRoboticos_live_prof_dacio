@@ -3,7 +3,7 @@
     ros2 launch ex08_mundo mundo.launch.py
     ros2 launch ex08_mundo mundo.launch.py --show-args
     ros2 launch ex08_mundo mundo.launch.py deriva:=0.0      # odometria perfeita
-    ros2 launch ex08_mundo mundo.launch.py modelo:=false    # sem o URDF da Aula 9
+    ros2 launch ex08_mundo mundo.launch.py modelo:=false    # sem o modelo do robo (URDF)
     ros2 launch ex08_mundo mundo.launch.py rviz:=true
 
 A arvore de TF que isto produz e' exatamente a que o G3.2 pede:

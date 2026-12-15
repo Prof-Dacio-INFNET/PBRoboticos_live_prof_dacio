@@ -8,9 +8,9 @@ propósito: **sem física, sem render e sem janela**. O que ele entrega são as
 mesmas interfaces — e é das interfaces que o seu sistema depende, não do
 simulador.
 
-Com ele você fecha o **G3.0** (um comando sobe o sistema inteiro) e o **G3.2**
-(árvore `map → odom → base_link → sensores`) sem depender da pilha gráfica, e
-chega no Gazebo com o esqueleto já pronto.
+**Usado na Aula 10.** Com ele você fecha os primeiros passos do TP3 — um comando sobe o
+sistema inteiro, e a árvore `map → odom → base → sensores` está completa — sem depender da
+pilha gráfica, e chega no Gazebo com o esqueleto já pronto.
 
 ## Baixar
 
@@ -20,9 +20,9 @@ export PB_USER=seu-usuario-github          # ← troque pelo seu usuário do Git
 export PB_DIR="$HOME/pb-live-$PB_USER"
 export PB_WS="$PB_DIR/ros2_ws"
 
-cd /tmp && rm -rf pb-aula11 && \
-  git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git pb-aula11 && \
-  cp -r pb-aula11/exemplos/ex08-mundo/ex08_mundo "$PB_WS/src/" && \
+cd /tmp && rm -rf PBRoboticos_live_prof_dacio && \
+  git clone --depth 1 https://github.com/Prof-Dacio-INFNET/PBRoboticos_live_prof_dacio.git && \
+  cp -r PBRoboticos_live_prof_dacio/exemplos/ex08-mundo/ex08_mundo "$PB_WS/src/" && \
   cd "$PB_WS" && colcon build --packages-select ex08_mundo && \
   source install/setup.bash
 ```
@@ -30,7 +30,7 @@ cd /tmp && rm -rf pb-aula11 && \
 Tudo o que não é ROS 2 roda sem compilar nada:
 
 ```bash
-cd /tmp/pb-aula11/exemplos/ex08-mundo
+cd /tmp/PBRoboticos_live_prof_dacio/exemplos/ex08-mundo
 python3 testar.py                    # 8 verificações do mundo
 python3 simular.py --segundos 90     # gera simulacao.png
 ```
@@ -40,7 +40,7 @@ python3 simular.py --segundos 90     # gera simulacao.png
 ```bash
 ros2 launch ex08_mundo mundo.launch.py
 ros2 launch ex08_mundo mundo.launch.py deriva:=0.0     # odometria perfeita
-ros2 launch ex08_mundo mundo.launch.py modelo:=false   # sem o URDF da Aula 9
+ros2 launch ex08_mundo mundo.launch.py modelo:=false   # sem o modelo do robô (URDF)
 ros2 launch ex08_mundo mundo.launch.py rviz:=true
 ```
 
@@ -64,19 +64,19 @@ ros2 launch ex08_mundo mundo.launch.py rviz:=true
 | `ex08_mundo/mundo.py` | o nó: publica `/scan`, `/odom`, `/deriva` e a TF `odom → base_footprint` |
 | `ex08_mundo/piloto.py` | o nó que dirige — reativo, sem mapa e sem destino |
 | `ex08_mundo/simular.py` | roda tudo offline e desenha as duas trajetórias |
-| `launch/mundo.launch.py` | sobe o sistema inteiro, no formato que o G3.0 cobra |
+| `launch/mundo.launch.py` | sobe o sistema inteiro, com um comando |
 | `rviz/mundo.rviz` | os displays já montados — sem isto o RViz2 abre só com o Grid |
-| `config/mundo.yaml` | parâmetros, com o curinga `/**` da Aula 10 |
+| `config/mundo.yaml` | parâmetros, com o curinga `/**` (a lição do `ex07-bringup`) |
 | `simular.py` · `testar.py` | rodam da pasta do exemplo, sem ROS 2 e sem compilar |
 
-O `nucleo.py` existir separado não é organização: é o mesmo contrato do detector
-da Aula 10. A lógica não sabe em que sistema roda, então o que você depura
+O `nucleo.py` existir separado não é organização: é a mesma ideia do `rastreio.py`
+do `ex09-rastreamento`, que roda sem ROS. A lógica não sabe em que sistema roda, então o que você depura
 offline é literalmente o que vai para o nó.
 
 ## A árvore de TF, e quem publica cada aresta
 
-É esta a árvore que o **G3.2** pede, e saber quem publica cada aresta é metade
-do gate:
+É esta a árvore que o TP3 pede, e saber quem publica cada aresta é metade
+do trabalho:
 
 ```
 map ──────────► odom ──────────► base_footprint ──► (URDF) ──► camera_link
@@ -147,7 +147,7 @@ posição **sobe e desce** — 0,19 m, depois 0,15 m, depois 0,95 m, terminando 
 A posição oscila porque um giro pode reaproximar as duas poses por acaso. Quem
 olhar só o número final conclui que a deriva foi menor do que ela chegou a ser.
 
-É a mesma lição da Aula 9, noutro assunto: **o agregado esconde onde falhou.**
+É a mesma lição da régua, noutro assunto: **o agregado esconde onde falhou.**
 O número final é uma medida honesta de uma coisa que não é a que interessa.
 
 ## Se você quiser Gazebo
@@ -158,7 +158,7 @@ do seu sistema continua valendo**: o launch, os frames, o SLAM, o Nav2.
 
 Essa é a razão de existir deste exemplo. O simulador é um detalhe de
 implementação atrás de uma interface — e trocar o miolo sem trocar o contrato é
-o mesmo movimento da Aula 6, da Aula 9 e da Aula 10.
+o mesmo movimento das interfaces próprias e do detector treinado: a mensagem ficou, o detector mudou.
 
 O passo a passo está em [Gazebo para o TP3](../../tutoriais/gazebo-para-o-tp3.md):
 qual versão (Fortress, não Harmonic), como montar a ponte, e quando parar.
@@ -173,5 +173,5 @@ qual versão (Fortress, não Harmonic), como montar a ponte, e quando parar.
 | `/deriva` sempre 0 | subiu com `deriva:=0.0`, ou o robô não está andando |
 | o robô não anda | o `piloto` não subiu, ou `/scan` não está chegando: `ros2 topic hz /scan` |
 | `view_frames` mostra duas árvores | faltou o `static_transform_publisher` de `map → odom` |
-| RViz2 vazio | o G3.2 não depende dele — use `view_frames` e `tf2_echo` |
+| RViz2 vazio | nada do que se confere depende dele — use `view_frames -o frames` e `tf2_echo` |
 | o laser desliza para fora das paredes no RViz2 | **é o ponto da aula**: `map → odom` é identidade e a odometria derivou |

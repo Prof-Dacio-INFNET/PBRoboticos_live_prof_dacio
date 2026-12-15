@@ -24,6 +24,6 @@ ros2 doctor                                # diagnóstico do ambiente
 ```bash
 rqt_graph                                  # grafo de nós/tópicos (capture p/ o relatório!)
 rviz2
-ros2 run tf2_tools view_frames             # TF tree em PDF
+ros2 run tf2_tools view_frames -o frames   # TF tree em PDF (frames.pdf)
 ros2 bag record -a  /  ros2 bag play <pasta>
 ```
